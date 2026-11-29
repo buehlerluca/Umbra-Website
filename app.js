@@ -142,13 +142,13 @@ function stripScroll() {
 /* ---------------- collections + filters + grid ---------------- */
 function buildCollections() {
   $('#collSwitch').innerHTML = COLLECTIONS.map(c =>
-    `<button role="tab" class="${c.id === state.coll ? 'active' : ''}" data-id="${c.id}">${c.label}</button>`).join('');
-  $$('#collSwitch button').forEach(b => b.onclick = () => { state.coll = b.dataset.id; state.cat = 'ALL'; buildCollections(); buildFilters(); buildGrid(); $('#shop').scrollIntoView({ behavior: 'smooth' }); });
+    `<button class="${c.id === state.coll ? 'active' : ''}" aria-pressed="${c.id === state.coll}" data-id="${c.id}">${c.label}</button>`).join('');
+  $$('#collSwitch button').forEach(b => b.onclick = () => { state.coll = b.dataset.id; state.cat = 'ALL'; buildCollections(); buildFilters(); buildGrid(); updateRack(); $('#shop').scrollIntoView({ behavior: 'smooth' }); });
 }
 function buildFilters() {
   const cats = ['ALL', ...new Set(PRODUCTS.filter(p => p.collection === state.coll).map(p => p.category))];
-  $('#filters').innerHTML = cats.map(c => `<button role="tab" class="${c === state.cat ? 'active' : ''}" data-c="${c}">${CAT_LABEL[c] || c}</button>`).join('');
-  $$('#filters button').forEach(b => b.onclick = () => { state.cat = b.dataset.c; buildFilters(); buildGrid(); });
+  $('#filters').innerHTML = cats.map(c => `<button class="${c === state.cat ? 'active' : ''}" aria-pressed="${c === state.cat}" data-c="${c}">${CAT_LABEL[c] || c}</button>`).join('');
+  $$('#filters button').forEach(b => b.onclick = () => { state.cat = b.dataset.c; buildFilters(); buildGrid(); updateRack(); });
 }
 function buildGrid() {
   const list = PRODUCTS.filter(p => p.collection === state.coll && (state.cat === 'ALL' || p.category === state.cat));
@@ -187,6 +187,81 @@ function buildGrid() {
   });
 }
 
+/* ---------------- wardrobe rack ----------------
+   Positions are in pixels of images/rack.jpg (1200 x 896).
+   rod   = height of the rod the piece hangs on (hanger hook sits on it)
+   shelf = height of the shelf surface the piece stands on
+   neck  = where the garment starts in its image (0..1 of image height)
+   pad   = empty space under the piece in its image (0..1 of image height) */
+const RACK_W = 1200, RACK_H = 896;
+const RACK = [
+  { id: 'cap',    img: 'images/cap-cut.webp', ratio: 1024 / 820, x: 600, w: 158, shelf: 117, pad: .22 },
+  // top rod: tops hang close together, like on a real rail
+  { id: 'hecate', color: 'BROWN GREY',  img: 'images/hecate-brown-1.webp', ratio: 1024 / 819,  x: 476, w: 218, rod: 194, neck: .11, hanger: 'top' },
+  { id: 'hecate', color: 'WASHED GREY', img: 'images/hecate-grey-1.webp',  ratio: 1024 / 819,  x: 726, w: 218, rod: 194, neck: .11, hanger: 'top' },
+  { id: 'shirt',  img: 'images/shirt-cut.webp',                             ratio: 1298 / 1212, x: 562, w: 206, rod: 194, neck: .05, hanger: 'top' },
+  { id: 'hecate', color: 'RED',         img: 'images/hecate-cut.webp',     ratio: 1024 / 819,  x: 642, w: 218, rod: 194, neck: .11, hanger: 'top' },
+  // lower rod: trousers
+  { id: 'tycho',  color: 'RAW INDIGO',      img: 'images/tycho-cut.webp',   ratio: 1152 / 921,  x: 470, w: 146, rod: 527, neck: .03, hanger: 'clip' },
+  { id: 'tycho',  color: 'DARK BROWN GREY', img: 'images/tycho-brown.webp', ratio: 1152 / 921,  x: 730, w: 146, rod: 527, neck: .03, hanger: 'clip' },
+  { id: 'selene', img: 'images/selene-cut.webp',                            ratio: 1403 / 1121, x: 557, w: 146, rod: 527, neck: .02, hanger: 'clip' },
+  { id: 'tycho',  color: 'BLACK',           img: 'images/tycho-black.webp', ratio: 1152 / 921,  x: 643, w: 146, rod: 527, neck: .03, hanger: 'clip' },
+  // bottom shelf: bags
+  { id: 'mare',   color: 'GREY',  img: 'images/bag-grey-1.webp',  ratio: 672 / 1580,  x: 498, w: 250, shelf: 810, pad: .085 },
+  { id: 'mare',   color: 'BEIGE', img: 'images/bag-beige-1.webp', ratio: 768 / 1376,  x: 706, w: 228, shelf: 810, pad: .075 }
+];
+const HOOK = '<path class="hook" d="M50 27 V13 C50 9 55 8.5 55 4.8 C55 .6 45 .4 45 4.8"/>';
+const HANGER = {
+  top:  { hw: .62, attach: 24, svg: '<svg class="top-hanger" viewBox="0 0 100 40" aria-hidden="true">' + HOOK + '<path class="bar" d="M50 25 L9 36.5 Q5 38.5 9 39.5 H91 Q95 38.5 91 36.5 Z"/></svg>' },
+  clip: { hw: .66, attach: 30, svg: '<svg class="clip-hanger" viewBox="0 0 100 40" aria-hidden="true">' + HOOK + '<rect class="bar" x="7" y="27" width="86" height="4.5" rx="2"/><rect class="bar" x="11" y="29" width="9" height="10" rx="1.5"/><rect class="bar" x="80" y="29" width="9" height="10" rx="1.5"/></svg>' }
+};
+const HOOK_Y = 5 / 40; // where the rod sits inside the hanger drawing
+
+function buildRack() {
+  const box = $('#rackItems'); if (!box) return;
+  box.innerHTML = RACK.map((r, i) => {
+    const p = PRODUCTS.find(x => x.id === r.id); if (!p) return '';
+    const left = (r.x - r.w / 2) / RACK_W * 100, width = r.w / RACK_W * 100;
+    let top, inner;
+    if (r.hanger) {
+      const h = HANGER[r.hanger], svgH = h.hw * .4;             // hanger height, in item widths
+      top = (r.rod - svgH * HOOK_Y * r.w) / RACK_H * 100;
+      const mt = (svgH * h.attach / 40 - r.neck * r.ratio - svgH) * 100;
+      inner = h.svg.replace('<svg ', `<svg style="width:${h.hw * 100}%" `) + `<img src="${r.img}" alt="" loading="lazy" style="margin-top:${mt.toFixed(2)}%">`;
+    } else {
+      top = (r.shelf - (1 - r.pad) * r.w * r.ratio) / RACK_H * 100;
+      inner = `<img src="${r.img}" alt="" loading="lazy">`;
+    }
+    const label = p.short + (r.color ? ' · ' + r.color : '');
+    return `<button class="ri ${r.hanger ? 'hanging' : 'on-shelf'}" data-i="${i}" data-cursor="${p.short}" aria-label="${label} ansehen"
+      style="left:${left.toFixed(2)}%;top:${top.toFixed(2)}%;width:${width.toFixed(2)}%;transition-delay:${180 + i * 90}ms,${180 + i * 90}ms,0ms">
+      <span class="ri-sway" style="animation-delay:${(-i * 1.3).toFixed(1)}s"><span class="ri-tilt">${inner}</span></span>
+      <span class="ri-tag">${label}</span></button>`;
+  }).join('');
+
+  $$('.ri', box).forEach(b => {
+    const r = RACK[+b.dataset.i], tilt = $('.ri-tilt', b);
+    b.addEventListener('click', () => openProduct(r.id, r.color));
+    if (isTouch) return;
+    b.addEventListener('mousemove', e => {
+      const rc = b.getBoundingClientRect();
+      const x = (e.clientX - rc.left) / rc.width - .5, y = (e.clientY - rc.top) / rc.height - .5;
+      tilt.style.setProperty('--ry', (x * 34).toFixed(1) + 'deg');
+      tilt.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
+    });
+    b.addEventListener('mouseleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
+  });
+  updateRack();
+}
+function updateRack() {
+  $$('#rackItems .ri').forEach(b => {
+    const p = PRODUCTS.find(x => x.id === RACK[+b.dataset.i].id);
+    const on = p.collection === state.coll && (state.cat === 'ALL' || p.category === state.cat);
+    b.classList.toggle('dim', !on);
+    b.tabIndex = on ? 0 : -1;
+  });
+}
+
 /* ---------------- reveal ---------------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 $$('.reveal').forEach(el => io.observe(el));
@@ -206,6 +281,15 @@ function closePanels(silent) {
   if (!silent) { overlay.classList.remove('on'); document.body.classList.remove('locked'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); lastFocus = null; }
 }
 overlay.onclick = () => closePanels();
+addEventListener('keydown', e => {   // Tab stays inside the open product window / drawer
+  if (e.key !== 'Tab') return;
+  const panel = $('.product.open, .drawer.open'); if (!panel) return;
+  const f = $$('a[href], button:not([disabled]), input, textarea, [tabindex]:not([tabindex="-1"])', panel).filter(el => el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+});
 $$('[data-close]').forEach(b => b.onclick = () => closePanels());
 addEventListener('keydown', e => { if (e.key === 'Escape') closePanels(); });
 const openContact = () => { $('#mobileMenu').classList.remove('open'); $('#burger').classList.remove('open'); openPanel($('#contactDrawer')); };
@@ -223,15 +307,16 @@ function showGallery(gal0) {
   $$('#pThumbs button.sk img').forEach(im => im.onerror = () => im.parentElement.remove());   // no sketch uploaded yet: hide that thumbnail
   $$('#pThumbs button').forEach(b => b.onclick = () => { resetZoom(); $('#pImg').src = gal[+b.dataset.i]; $('#pImg').classList.toggle('is-sketch', b.classList.contains('sk')); $$('#pThumbs button').forEach(x => x.classList.toggle('active', x === b)); });
 }
-function openProduct(id) {
+function openProduct(id, color) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   state.current = p; state.size = null;
   const col = COLLECTIONS.find(c => c.id === p.collection);
-  state.color = p.colors ? p.colors[0].name : null;
+  const ci = p.colors ? Math.max(0, p.colors.findIndex(c => c.name === color)) : 0;   // open in the colour that was clicked (rack)
+  state.color = p.colors ? p.colors[ci].name : null;
   $('#pImg').alt = p.short;
-  showGallery(p.colors ? p.colors[0].gallery : (p.gallery || [p.img]));
+  showGallery(p.colors ? p.colors[ci].gallery : (p.gallery || [p.img]));
   const cbox = $('#pColors');
-  cbox.innerHTML = p.colors ? '<span class="lbl">FARBE</span>' + p.colors.map((c, i) => '<button class="' + (i ? '' : 'active') + '" data-c="' + c.name + '">' + c.name + '</button>').join('') : '';
+  cbox.innerHTML = p.colors ? '<span class="lbl">FARBE</span>' + p.colors.map((c, i) => '<button class="' + (i === ci ? 'active' : '') + '" data-c="' + c.name + '">' + c.name + '</button>').join('') : '';
   $$('#pColors button').forEach(b => b.onclick = () => {
     state.color = b.dataset.c;
     $$('#pColors button').forEach(x => x.classList.toggle('active', x === b));
@@ -287,16 +372,24 @@ $('#checkoutBtn').onclick = () => toast('KASSE NICHT AKTIV · PROTOTYP');
 $('#contactForm').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('PROTOTYP · NACHRICHT NICHT GESENDET'); });
 const LEGAL = {
   terms: ['NUTZUNGSBEDINGUNGEN', ['UMBRA ist ein Konzeptprojekt. Die gezeigten Teile sind Designstudien und nicht käuflich.', 'Es werden keine Bestellungen angenommen oder bearbeitet. Produktnamen, Preise und Verfügbarkeit sind Platzhalter und können sich jederzeit ändern.', 'Alle Bilder sind Design-Visualisierungen. Es gibt keine Garantie, dass ein Teil produziert wird.']],
-  privacy: ['DATENSCHUTZ', ['Diese Seite erhebt, speichert oder verkauft keine persönlichen Daten. Das Kontaktformular ist ein Prototyp und sendet oder speichert keine Nachrichten.', 'Es werden keine Tracking- oder Werbe-Cookies verwendet. Die Schrift wird von Google Fonts geladen, wobei Google beim Laden der Seite deine IP-Adresse erhalten kann.']],
+  privacy: ['DATENSCHUTZ', [
+    'UMBRA ist ein nicht-kommerzielles Schulprojekt. Wir selbst erheben, speichern oder verkaufen keine Personendaten.',
+    'Keine Cookies, kein Tracking, keine Analyse- oder Werbedienste. Die Seite speichert auch nichts in deinem Browser. Der Warenkorb wird beim Neuladen geleert.',
+    'Das Kontaktformular ist ein Prototyp. Was du eingibst, wird weder gesendet noch gespeichert.',
+    'Hosting: Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technische Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Missbrauch zu schützen. Details: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.',
+    'Schrift und Bilder liegen direkt auf dieser Seite. Es werden keine anderen fremden Dienste geladen.'
+  ]],
   shipping: ['VERSAND', ['Zurzeit gibt es keinen Versand, weil keine Produkte verkauft werden.', 'Wenn die Kollektion in Produktion geht, werden Versandarten und Lieferzeiten hier veröffentlicht.']],
   returns: ['RÜCKGABE', ['Zurzeit gibt es keine Rückgaben, weil keine Produkte verkauft werden.', 'Wenn die Kollektion in Produktion geht, wird die Rückgaberegelung hier veröffentlicht.']]
 };
-$$('[data-legal]').forEach(b => b.addEventListener('click', () => {
-  const [title, paras] = LEGAL[b.dataset.legal];
+function openLegal(key) {
+  const [title, paras] = LEGAL[key];
   $('#legalTitle').textContent = title;
   $('#legalBody').innerHTML = paras.map(t => '<p>' + t + '</p>').join('') + '<p class="legal-note">KONZEPTPROJEKT · STAND 2026</p>';
   openPanel($('#legalDrawer'));
-}));
+}
+$$('[data-legal]').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.legal)));
+if (location.hash === '#datenschutz') openLegal('privacy');   // link from design.html
 let tt;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2600); }
 
@@ -390,7 +483,8 @@ addEventListener('mousemove', () => { if (scrollY < innerHeight) requestAnimatio
 addEventListener('resize', onScroll);
 
 /* ---------------- init ---------------- */
-buildCollections(); buildFilters(); buildGrid(); updateCount(); onScroll();
+buildCollections(); buildFilters(); buildGrid(); buildRack(); updateCount(); onScroll();
+if ($('#rackWrap')) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }), { threshold: .2 }).observe($('#rackWrap'));
 
 /* intro curtain */
 (function () { const el = $('#intro'); if (!el) return; const hide = () => el.classList.add('done'); addEventListener('load', () => setTimeout(hide, 1100)); setTimeout(hide, 3500); })();

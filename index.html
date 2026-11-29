@@ -13,9 +13,7 @@
 <meta property="og:image" content="images/umbra-moon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="images/umbra-moon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Stalinist+One&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/stalinist-one-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -66,7 +64,7 @@
   <section class="hero" id="hero">
     <div class="hero-stars" id="stars"></div>
     <figure class="hero-side left" id="heroL" aria-hidden="true"><img src="images/model-2.webp" alt=""></figure>
-    <figure class="hero-side right" id="heroR" aria-hidden="true"><img src="images/model-1.webp" alt=""></figure>
+    <figure class="hero-side right" id="heroR" aria-hidden="true"><img src="images/Model%201.jpg" alt=""></figure>
     <div class="hero-moon-wrap" id="heroMoon">
       <img src="images/umbra-moon.png" alt="Umbra moon" class="hero-moon">
     </div>
@@ -103,12 +101,21 @@
       <h2 class="sec-title reveal">KOLLEKTIONEN</h2>
       <p class="sec-note reveal">KOLLEKTION WÄHLEN</p>
     </div>
-    <div class="coll-switch reveal" id="collSwitch" role="tablist"></div>
+    <div class="coll-switch reveal" id="collSwitch" role="group" aria-label="Kollektion wählen"></div>
   </section>
 
   <!-- SHOP GRID -->
   <section class="section" id="shop">
-    <div class="filters reveal" id="filters" role="tablist"></div>
+    <h2 class="sr-only">SHOP</h2>
+    <div class="filters reveal" id="filters" role="group" aria-label="Kategorie filtern"></div>
+    <div class="rack-wrap" id="rackWrap">
+      <div class="rack-head"><span>DIE GARDEROBE</span><span>TEIL ANKLICKEN ZUM ANSEHEN</span></div>
+      <div class="rack" id="rack">
+        <div class="rack-glow" aria-hidden="true"></div>
+        <img src="images/rack.jpg" alt="" class="rack-img" width="1200" height="896" loading="lazy">
+        <div class="rack-items" id="rackItems"></div>
+      </div>
+    </div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -131,7 +138,7 @@
   <div class="footer-big" id="footerBig">UMBRA</div>
   <div class="footer-row">
     <div class="footer-col">
-      <h4>MENÜ</h4>
+      <h3>MENÜ</h3>
       <a href="#shop">NEUHEITEN</a>
       <a href="#collections">KOLLEKTIONEN</a>
       <a href="design.html">DESIGNS</a>
@@ -139,14 +146,14 @@
       <button id="openContactF">KONTAKT</button>
     </div>
     <div class="footer-col">
-      <h4>INFORMATION</h4>
+      <h3>INFORMATION</h3>
       <button data-legal="terms">NUTZUNGSBEDINGUNGEN</button>
       <button data-legal="privacy">DATENSCHUTZ</button>
       <button data-legal="shipping">VERSAND</button>
       <button data-legal="returns">RÜCKGABE</button>
     </div>
     <div class="footer-col">
-      <h4>FOLGEN</h4>
+      <h3>FOLGEN</h3>
       <span class="soon">INSTAGRAM <i>BALD</i></span>
       <span class="soon">PINTEREST <i>BALD</i></span>
       <span class="soon">TIKTOK <i>BALD</i></span>
