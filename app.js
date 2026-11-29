@@ -49,20 +49,21 @@ const PRODUCTS = [
     ], isNew: true,
     desc: "Weite Hose mit hohem Bund und V-förmiger Passe. Geschwungene Teilungsnähte mit Kontrastnähten laufen über die Beine, grosse Cargo-Taschen schliessen mit Schnallenriemen.",
     sketch: "images/sketch-tycho.jpg" },
-  // file names contain spaces and "%", so the paths are URL-encoded (%20 = space, %25 = %)
-  { id: 'moonrock', photo: true, name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS', collection: 'syzygy',
-    price: 0, oneSize: true, img: 'images/Moon%20rock%20cap%20Front.jpg', colors: [
-      { name: 'WASHED GREY', gallery: ['images/Moon%20rock%20cap%20Front.jpg', 'images/Moon%20rock%20cap%20back.jpg', 'images/Moon%20rock%20Cap%20float.jpg'] },
-      { name: 'WASHED VIOLET GREY', gallery: ['images/Pruple%20Moonrock%20cap%20Front.jpg', 'images/Pruple%20Moonrock%20cap%20%20Back.jpg', 'images/Pruple%20Moonrock%20cap%20float.jpg'] }
+  // new pieces: cut-out images in images/cut/; the photos with background (lifestyle shots) are shown as they are.
+  // file names with spaces or "%" are URL-encoded (%20 = space, %25 = %)
+  { id: 'moonrock', name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS', collection: 'syzygy',
+    price: 0, oneSize: true, img: 'images/cut/moonrock-grey-front.webp', colors: [
+      { name: 'WASHED GREY', gallery: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'] },
+      { name: 'WASHED VIOLET GREY', gallery: ['images/cut/moonrock-violet-front.webp', 'images/cut/moonrock-violet-back.webp', 'images/cut/moonrock-violet-float.webp'] }
     ], isNew: true,
     desc: "Kappe mit sechs Segmenten aus verwaschenem Baumwoll-Twill. Dichte, erhabene Moos-Stickerei sitzt Ton in Ton in Flecken auf Kopfteil, Schirm und Seiten, wie Gestein auf der Mondoberfläche. Metallösen an den Seiten, verstellbares Band mit Metallschnalle hinten." },
-  { id: 'sweatpants', photo: true, name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS', collection: 'syzygy',
-    price: 0, img: 'images/Umbra%20Sweat%20pants%20Front.jpg',
-    gallery: ['images/Umbra%20Sweat%20pants%20Front.jpg', 'images/Umbra%20Sweat%20Pants%20Back.jpg', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
+  { id: 'sweatpants', name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS', collection: 'syzygy',
+    price: 0, img: 'images/cut/sweatpants-front.webp',
+    gallery: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
     desc: "Sehr weite Jogginghose aus schwerem, verwaschenem Baumwoll-Fleece. Doppelter Bund mit glänzender schwarzer Nylon-Lage, Taschen mit kleinen Sternnieten, geschwungene erhabene Streifen an den Seiten, ein ausgefranster Riss am Oberschenkel und ein gestickter UMBRA-Schriftzug Ton in Ton. Kordelzug mit Stoppern am Saum." },
-  { id: 'boot', photo: true, name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES', collection: 'syzygy',
-    price: 0, img: 'images/Umbra%20Boot%2045%25.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
-    gallery: ['images/Umbra%20Boot%2045%25.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
+  { id: 'boot', name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES', collection: 'syzygy',
+    price: 0, img: 'images/cut/boot-45.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
+    gallery: ['images/cut/boot-45.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
     desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." }
 ];
 
@@ -134,7 +135,7 @@ function buildStrip() {
   track.innerHTML = items.map((p, i) => `
     <a class="hs-item" href="#shop" data-id="${p.id}">
       <span class="tag">${pad2(i + 1)}</span>
-      <img src="${p.img}" alt="${p.short}" loading="lazy"${p.photo ? ' class="is-photo"' : ''}>
+      <img src="${p.img}" alt="${p.short}" loading="lazy">
       <span class="nm">${p.short}</span>
     </a>`).join('') +
     Array.from({ length: slots }, (_, i) => `
@@ -173,7 +174,7 @@ function buildGrid() {
     <a class="card" href="#" data-id="${p.id}" style="transition-delay:${(i % 4) * 90}ms">
       <div class="card-frame">
         <span class="card-no">${pad2(i + 1)}</span>${p.isNew ? '<span class="card-new">NEU</span>' : ''}
-        <img src="${p.img}" alt="${p.short}" loading="lazy"${p.photo ? ' class="is-photo"' : ''}>
+        <img src="${p.img}" alt="${p.short}" loading="lazy">
       </div>
       <div class="card-meta"><span class="card-name">${p.name}</span><span class="card-price">${money(p.price)}</span></div>
     </a>`).join('') +
@@ -210,6 +211,8 @@ function buildGrid() {
    pad   = empty space under the piece in its image (0..1 of image height) */
 const RACK_W = 1200, RACK_H = 896;
 const RACK = [
+  { id: 'moonrock', color: 'WASHED GREY',        img: 'images/cut/moonrock-grey-front.webp',   ratio: 759 / 857, x: 455, w: 138, shelf: 117, pad: .016 },
+  { id: 'moonrock', color: 'WASHED VIOLET GREY', img: 'images/cut/moonrock-violet-front.webp', ratio: 690 / 893, x: 745, w: 138, shelf: 117, pad: .017 },
   { id: 'cap',    img: 'images/cap-cut.webp', ratio: 1024 / 820, x: 600, w: 158, shelf: 117, pad: .22 },
   // top rod: tops hang close together, like on a real rail
   { id: 'hecate', color: 'BROWN GREY',  img: 'images/hecate-brown-1.webp', ratio: 1024 / 819,  x: 476, w: 218, rod: 194, neck: .11, hanger: 'top' },
@@ -220,10 +223,13 @@ const RACK = [
   { id: 'tycho',  color: 'RAW INDIGO',      img: 'images/tycho-cut.webp',   ratio: 1152 / 921,  x: 470, w: 146, rod: 527, neck: .03, hanger: 'clip' },
   { id: 'tycho',  color: 'DARK BROWN GREY', img: 'images/tycho-brown.webp', ratio: 1152 / 921,  x: 730, w: 146, rod: 527, neck: .03, hanger: 'clip' },
   { id: 'selene', img: 'images/selene-cut.webp',                            ratio: 1403 / 1121, x: 557, w: 146, rod: 527, neck: .02, hanger: 'clip' },
-  { id: 'tycho',  color: 'BLACK',           img: 'images/tycho-black.webp', ratio: 1152 / 921,  x: 643, w: 146, rod: 527, neck: .03, hanger: 'clip' },
+  { id: 'sweatpants', img: 'images/cut/sweatpants-front.webp', ratio: 1111 / 596, x: 643, w: 100, rod: 527, neck: .012, hanger: 'clip' },
   // bottom shelf: bags
-  { id: 'mare',   color: 'GREY',  img: 'images/bag-grey-1.webp',  ratio: 672 / 1580,  x: 498, w: 250, shelf: 810, pad: .085 },
-  { id: 'mare',   color: 'BEIGE', img: 'images/bag-beige-1.webp', ratio: 768 / 1376,  x: 706, w: 228, shelf: 810, pad: .075 }
+  { id: 'mare',   color: 'GREY',  img: 'images/bag-grey-1.webp',  ratio: 672 / 1580,  x: 470, w: 205, shelf: 810, pad: .085 },
+  { id: 'mare',   color: 'BEIGE', img: 'images/bag-beige-1.webp', ratio: 768 / 1376,  x: 738, w: 190, shelf: 810, pad: .075 },
+  // the boot pair: the same cut-out twice, the second one mirrored
+  { id: 'boot', img: 'images/cut/boot-45.webp', ratio: 971 / 757, x: 578, w: 74, shelf: 812, pad: .012, flip: true },
+  { id: 'boot', img: 'images/cut/boot-45.webp', ratio: 971 / 757, x: 626, w: 74, shelf: 812, pad: .012 }
 ];
 const HOOK = '<path class="hook" d="M50 27 V13 C50 9 55 8.5 55 4.8 C55 .6 45 .4 45 4.8"/>';
 const HANGER = {
@@ -245,7 +251,7 @@ function buildRack() {
       inner = h.svg.replace('<svg ', `<svg style="width:${h.hw * 100}%" `) + `<img src="${r.img}" alt="" loading="lazy" style="margin-top:${mt.toFixed(2)}%">`;
     } else {
       top = (r.shelf - (1 - r.pad) * r.w * r.ratio) / RACK_H * 100;
-      inner = `<img src="${r.img}" alt="" loading="lazy">`;
+      inner = `<img src="${r.img}" alt="" loading="lazy"${r.flip ? ' style="transform:scaleX(-1)"' : ''}>`;
     }
     const label = p.short + (r.color ? ' · ' + r.color : '');
     return `<button class="ri ${r.hanger ? 'hanging' : 'on-shelf'}" data-i="${i}" data-cursor="${p.short}" aria-label="${label} ansehen"
@@ -317,7 +323,6 @@ function showGallery(gal0) {
   const cur = state.current;
   const gal = cur && cur.sketch ? gal0.concat(cur.sketch) : gal0;   // the hand-drawn sketch is the last view, if its file exists
   $('#pImg').classList.remove('is-sketch');
-  $('#pImg').classList.toggle('is-photo', !!(cur && cur.photo));
   $('#pImg').src = gal[0];
   $('#pThumbs').innerHTML = gal.length > 1 ? gal.map((g, i) => '<button class="' + (i ? '' : 'active') + (g.indexOf('sketch-') > -1 ? ' sk' : '') + '" data-i="' + i + '" aria-label="' + (g.indexOf('sketch-') > -1 ? 'Skizze' : 'Ansicht ' + (i + 1)) + '"><img src="' + g + '" alt=""></button>').join('') : '';
   $$('#pThumbs button.sk img').forEach(im => im.onerror = () => im.parentElement.remove());   // no sketch uploaded yet: hide that thumbnail

@@ -63,8 +63,8 @@ const DESIGNS = [
   },
   {
     id: 'moonrock', ref: 'UMB-07', name: 'MOONROCK CAP', category: 'KAPPEN',
-    images: ['images/Moon%20rock%20cap%20Front.jpg', 'images/Moon%20rock%20cap%20back.jpg', 'images/Moon%20rock%20Cap%20float.jpg',
-             'images/Pruple%20Moonrock%20cap%20Front.jpg', 'images/Pruple%20Moonrock%20cap%20%20Back.jpg', 'images/Pruple%20Moonrock%20cap%20float.jpg'],
+    images: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp',
+             'images/cut/moonrock-violet-front.webp', 'images/cut/moonrock-violet-back.webp', 'images/cut/moonrock-violet-float.webp'],
     sketch: 'images/sketch-moonrock.jpg',
     idea: "Die Weiterentwicklung unserer Moos-Kappe. Statt grüner Stickerei ist das Moos jetzt Ton in Ton, sodass die Kappe nur durch ihre Oberfläche auffällt. Aus der Nähe sieht sie aus wie ein Stück Mondgestein.",
     material: "Verwaschener Baumwoll-Twill. Das Moos ist dichte, erhabene Stickerei in derselben Farbe wie der Stoff, flach genug, dass sie wie eingewebt wirkt. Metallösen an den Seiten und ein verstellbares Band mit Metallschnalle hinten.",
@@ -74,7 +74,7 @@ const DESIGNS = [
   },
   {
     id: 'sweatpants', ref: 'UMB-08', name: 'SWEATPANTS IN WASHED CHARCOAL', category: 'HOSEN',
-    images: ['images/Umbra%20Sweat%20pants%20Front.jpg', 'images/Umbra%20Sweat%20Pants%20Back.jpg', 'images/House%20plus%20Schuhe.jpg'],
+    images: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'],
     sketch: 'images/sketch-sweatpants.jpg',
     idea: "Eine bequeme Jogginghose, die trotzdem nach Design aussieht. Die geschwungenen Streifen nehmen die Wellen-Nähte unserer Jeans auf, und der Riss am Oberschenkel lässt sie getragen wirken. Der UMBRA-Schriftzug ist die einzige Beschriftung und fällt erst auf den zweiten Blick auf.",
     material: "Schweres Baumwoll-Fleece, gewaschen zu einem verblichenen Anthrazit. Die zweite Bundlage ist aus glänzendem schwarzem Nylon. Sternnieten aus Metall, Kordelzüge mit Stoppern am Saum.",
@@ -84,7 +84,7 @@ const DESIGNS = [
   },
   {
     id: 'boot', ref: 'UMB-09', name: 'BOOT IN CHOCOLATE SUEDE', category: 'SCHUHE',
-    images: ['images/Umbra%20Boot%2045%25.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
+    images: ['images/cut/boot-45.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
     sketch: 'images/sketch-boot.jpg',
     idea: "Ein Stiefel, der weich aussieht, aber robust ist. Das Veloursleder rafft sich am Schaft wie ein hochgeschobener Ärmel, die Kordel hält es zusammen. Unten geben die glatte Lederkappe und die dicke Profilsohle dem Schuh Halt und Gewicht.",
     material: "Weiches Veloursleder in Schokobraun, glattes Leder für Kappe, Fersenkappe und Futter. Cremefarbene Baumwollkordel mit Metallenden, silberne Haken, Gummi-Profilsohle mit genähtem hellem Rahmen.",
