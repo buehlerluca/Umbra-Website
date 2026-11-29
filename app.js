@@ -48,7 +48,22 @@ const PRODUCTS = [
       { name: 'DARK BROWN GREY', gallery: ['images/tycho-brown.webp'] }
     ], isNew: true,
     desc: "Weite Hose mit hohem Bund und V-förmiger Passe. Geschwungene Teilungsnähte mit Kontrastnähten laufen über die Beine, grosse Cargo-Taschen schliessen mit Schnallenriemen.",
-    sketch: "images/sketch-tycho.jpg" }
+    sketch: "images/sketch-tycho.jpg" },
+  // file names contain spaces and "%", so the paths are URL-encoded (%20 = space, %25 = %)
+  { id: 'moonrock', photo: true, name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS', collection: 'syzygy',
+    price: 0, oneSize: true, img: 'images/Moon%20rock%20cap%20Front.jpg', colors: [
+      { name: 'WASHED GREY', gallery: ['images/Moon%20rock%20cap%20Front.jpg', 'images/Moon%20rock%20cap%20back.jpg', 'images/Moon%20rock%20Cap%20float.jpg'] },
+      { name: 'WASHED VIOLET GREY', gallery: ['images/Pruple%20Moonrock%20cap%20Front.jpg', 'images/Pruple%20Moonrock%20cap%20%20Back.jpg', 'images/Pruple%20Moonrock%20cap%20float.jpg'] }
+    ], isNew: true,
+    desc: "Kappe mit sechs Segmenten aus verwaschenem Baumwoll-Twill. Dichte, erhabene Moos-Stickerei sitzt Ton in Ton in Flecken auf Kopfteil, Schirm und Seiten, wie Gestein auf der Mondoberfläche. Metallösen an den Seiten, verstellbares Band mit Metallschnalle hinten." },
+  { id: 'sweatpants', photo: true, name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS', collection: 'syzygy',
+    price: 0, img: 'images/Umbra%20Sweat%20pants%20Front.jpg',
+    gallery: ['images/Umbra%20Sweat%20pants%20Front.jpg', 'images/Umbra%20Sweat%20Pants%20Back.jpg', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
+    desc: "Sehr weite Jogginghose aus schwerem, verwaschenem Baumwoll-Fleece. Doppelter Bund mit glänzender schwarzer Nylon-Lage, Taschen mit kleinen Sternnieten, geschwungene erhabene Streifen an den Seiten, ein ausgefranster Riss am Oberschenkel und ein gestickter UMBRA-Schriftzug Ton in Ton. Kordelzug mit Stoppern am Saum." },
+  { id: 'boot', photo: true, name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES', collection: 'syzygy',
+    price: 0, img: 'images/Umbra%20Boot%2045%25.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
+    gallery: ['images/Umbra%20Boot%2045%25.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
+    desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." }
 ];
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
@@ -58,7 +73,7 @@ const MOON = 'images/umbra-moon.png';
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => Number(n) > 0 ? '$' + Number(n).toFixed(2) + ' USD' : 'PREIS FOLGT';
-const CAT_LABEL = { ALL: 'ALLE', PANTS: 'HOSEN', BAGS: 'TASCHEN', OUTERWEAR: 'JACKEN', TOPS: 'OBERTEILE', CAPS: 'KAPPEN' };
+const CAT_LABEL = { ALL: 'ALLE', PANTS: 'HOSEN', BAGS: 'TASCHEN', OUTERWEAR: 'JACKEN', TOPS: 'OBERTEILE', CAPS: 'KAPPEN', SHOES: 'SCHUHE' };
 const pad2 = n => String(n).padStart(2, '0');
 const isTouch = matchMedia('(hover: none)').matches;
 
@@ -119,7 +134,7 @@ function buildStrip() {
   track.innerHTML = items.map((p, i) => `
     <a class="hs-item" href="#shop" data-id="${p.id}">
       <span class="tag">${pad2(i + 1)}</span>
-      <img src="${p.img}" alt="${p.short}" loading="lazy">
+      <img src="${p.img}" alt="${p.short}" loading="lazy"${p.photo ? ' class="is-photo"' : ''}>
       <span class="nm">${p.short}</span>
     </a>`).join('') +
     Array.from({ length: slots }, (_, i) => `
@@ -158,7 +173,7 @@ function buildGrid() {
     <a class="card" href="#" data-id="${p.id}" style="transition-delay:${(i % 4) * 90}ms">
       <div class="card-frame">
         <span class="card-no">${pad2(i + 1)}</span>${p.isNew ? '<span class="card-new">NEU</span>' : ''}
-        <img src="${p.img}" alt="${p.short}" loading="lazy">
+        <img src="${p.img}" alt="${p.short}" loading="lazy"${p.photo ? ' class="is-photo"' : ''}>
       </div>
       <div class="card-meta"><span class="card-name">${p.name}</span><span class="card-price">${money(p.price)}</span></div>
     </a>`).join('') +
@@ -302,6 +317,7 @@ function showGallery(gal0) {
   const cur = state.current;
   const gal = cur && cur.sketch ? gal0.concat(cur.sketch) : gal0;   // the hand-drawn sketch is the last view, if its file exists
   $('#pImg').classList.remove('is-sketch');
+  $('#pImg').classList.toggle('is-photo', !!(cur && cur.photo));
   $('#pImg').src = gal[0];
   $('#pThumbs').innerHTML = gal.length > 1 ? gal.map((g, i) => '<button class="' + (i ? '' : 'active') + (g.indexOf('sketch-') > -1 ? ' sk' : '') + '" data-i="' + i + '" aria-label="' + (g.indexOf('sketch-') > -1 ? 'Skizze' : 'Ansicht ' + (i + 1)) + '"><img src="' + g + '" alt=""></button>').join('') : '';
   $$('#pThumbs button.sk img').forEach(im => im.onerror = () => im.parentElement.remove());   // no sketch uploaded yet: hide that thumbnail
@@ -330,7 +346,7 @@ function openProduct(id, color) {
   $('#pMore').href = 'design.html#' + p.id;
   $('#pNote').textContent = '';
   state.size = p.oneSize ? 'EINHEITSGRÖSSE' : null;
-  $('#pSizes').innerHTML = p.oneSize ? '<button class="active" data-s="ONE SIZE" disabled>EINHEITSGRÖSSE</button>' : SIZES.map(s => `<button data-s="${s}">${s}</button>`).join('');
+  $('#pSizes').innerHTML = p.oneSize ? '<button class="active" data-s="ONE SIZE" disabled>EINHEITSGRÖSSE</button>' : (p.sizes || SIZES).map(s => `<button data-s="${s}">${s}</button>`).join('');
   $$('#pSizes button').forEach(b => b.onclick = () => { state.size = b.dataset.s; $$('#pSizes button').forEach(x => x.classList.toggle('active', x === b)); $('#pNote').textContent = ''; });
   $('#addBtn span').textContent = 'IN DEN WARENKORB';
   $('#addBtn').classList.remove('done');

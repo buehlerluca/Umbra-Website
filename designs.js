@@ -60,6 +60,37 @@ const DESIGNS = [
     colours: "Vier Farbvarianten: Rohes Indigo (die Hauptfarbe), Schwarz, Grau und Dunkelbraungrau. Die Kontrastnähte bleiben hell, das Metall silberfarben.",
     details: ["Hoher Bund mit V-förmiger Passe","Geschwungene Teilungsnähte mit Kontrastnähten","Grosse Cargo-Taschen mit Schnallenriemen und Knopfverschluss","Weites Bein"],
     inspiration: "Klassische Cargo- und Arbeitshosen. Die Nähte folgen der Form des Beins und lassen die weite Passform skulpturaler wirken."
+  },
+  {
+    id: 'moonrock', ref: 'UMB-07', name: 'MOONROCK CAP', category: 'KAPPEN',
+    images: ['images/Moon%20rock%20cap%20Front.jpg', 'images/Moon%20rock%20cap%20back.jpg', 'images/Moon%20rock%20Cap%20float.jpg',
+             'images/Pruple%20Moonrock%20cap%20Front.jpg', 'images/Pruple%20Moonrock%20cap%20%20Back.jpg', 'images/Pruple%20Moonrock%20cap%20float.jpg'],
+    sketch: 'images/sketch-moonrock.jpg',
+    idea: "Die Weiterentwicklung unserer Moos-Kappe. Statt grüner Stickerei ist das Moos jetzt Ton in Ton, sodass die Kappe nur durch ihre Oberfläche auffällt. Aus der Nähe sieht sie aus wie ein Stück Mondgestein.",
+    material: "Verwaschener Baumwoll-Twill. Das Moos ist dichte, erhabene Stickerei in derselben Farbe wie der Stoff, flach genug, dass sie wie eingewebt wirkt. Metallösen an den Seiten und ein verstellbares Band mit Metallschnalle hinten.",
+    colours: "Zwei Farbvarianten: verwaschenes Grau und verwaschenes Violettgrau. Die Wäsche lässt helle Streifen entlang der Nähte entstehen.",
+    details: ["Sechs Segmente mit gebogenem Schirm", "Erhabene Moos-Stickerei Ton in Ton auf Kopfteil, Schirm und Seiten", "Metallösen an den Seiten", "Verstellbares Band hinten mit Metallschnalle", "Einheitsgrösse"],
+    inspiration: "Die Oberfläche des Mondes, mit ihren Kratern und ihrem rauen Gestein, und das UMBRA-Mondlogo."
+  },
+  {
+    id: 'sweatpants', ref: 'UMB-08', name: 'SWEATPANTS IN WASHED CHARCOAL', category: 'HOSEN',
+    images: ['images/Umbra%20Sweat%20pants%20Front.jpg', 'images/Umbra%20Sweat%20Pants%20Back.jpg', 'images/House%20plus%20Schuhe.jpg'],
+    sketch: 'images/sketch-sweatpants.jpg',
+    idea: "Eine bequeme Jogginghose, die trotzdem nach Design aussieht. Die geschwungenen Streifen nehmen die Wellen-Nähte unserer Jeans auf, und der Riss am Oberschenkel lässt sie getragen wirken. Der UMBRA-Schriftzug ist die einzige Beschriftung und fällt erst auf den zweiten Blick auf.",
+    material: "Schweres Baumwoll-Fleece, gewaschen zu einem verblichenen Anthrazit. Die zweite Bundlage ist aus glänzendem schwarzem Nylon. Sternnieten aus Metall, Kordelzüge mit Stoppern am Saum.",
+    colours: "Verwaschenes Anthrazit mit schwarzem Nylon-Bund. Nieten silberfarben, Stickerei Ton in Ton.",
+    details: ["Sehr weites, gerades Bein", "Doppelter Bund mit Nylon-Lage", "Taschen mit Sternnieten vorne und hinten", "Geschwungene, erhabene Streifen an Hüften und Rücken", "Ausgefranster Riss am Oberschenkel", "Gestickter UMBRA-Schriftzug", "Abgenähte Knie und Kordelzug am Saum"],
+    inspiration: "Vintage-Sportbekleidung und abgetragene Workwear, kombiniert mit den Linien unserer anderen Hosen."
+  },
+  {
+    id: 'boot', ref: 'UMB-09', name: 'BOOT IN CHOCOLATE SUEDE', category: 'SCHUHE',
+    images: ['images/Umbra%20Boot%2045%25.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
+    sketch: 'images/sketch-boot.jpg',
+    idea: "Ein Stiefel, der weich aussieht, aber robust ist. Das Veloursleder rafft sich am Schaft wie ein hochgeschobener Ärmel, die Kordel hält es zusammen. Unten geben die glatte Lederkappe und die dicke Profilsohle dem Schuh Halt und Gewicht.",
+    material: "Weiches Veloursleder in Schokobraun, glattes Leder für Kappe, Fersenkappe und Futter. Cremefarbene Baumwollkordel mit Metallenden, silberne Haken, Gummi-Profilsohle mit genähtem hellem Rahmen.",
+    colours: "Schokobraun mit dunklerem Glattleder, cremefarbener Kordel und silbernen Beschlägen.",
+    details: ["Kurzer, kräftiger Schaft mit weicher Raffung", "Nach aussen umgeschlagener Rand mit sichtbarem Lederfutter", "Glatte Lederkappe vorne und Fersenkappe hinten", "Kordel durch silberne Haken, vorne mit Schleife gebunden", "Dicke Profilsohle mit hellem, genähtem Rahmen", "Grössen EU 39 bis 46"],
+    inspiration: "Winterstiefel und Bergschuhe, kombiniert mit der weichen, gerafften Form, die sich durch die ganze Kollektion zieht."
   }
 ];
 

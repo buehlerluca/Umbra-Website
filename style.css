@@ -462,3 +462,10 @@ html{scroll-padding-top:70px}
 .card-no,.linkbtn,.empty,.footer-col .soon,.card.slot .card-name,.card.slot .card-price{color:#8a8788}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .legal a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* product photos with a black background (new pieces, flagged "photo" in app.js):
+   the edges fade out softly, so the photo does not show as a hard rectangle in the frame */
+.is-photo{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 68%,transparent 100%)}
+/* the image box takes the photo's own shape, so the soft edge sits on the photo and not on empty space around it */
+.card-frame img.is-photo{inset:0;margin:auto;height:auto;max-height:88%}
+.hs-item img.is-photo{position:absolute;inset:0;margin:auto;height:auto;max-height:100%}
