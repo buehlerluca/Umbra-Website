@@ -367,6 +367,19 @@ html{scroll-padding-top:70px}
 .design-text li{padding-left:16px;position:relative}
 .design-text li::before{content:'';position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--gold)}
 .dpage .footer{margin-top:40px}
+/* designs page: readable text. Running text in a plain sans-serif, bigger and brighter;
+   the display font stays for titles and labels */
+.dhead-text,.design-idea,.design-text dd{font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.dhead-text{font-size:clamp(15px,1.3vw,18px);line-height:1.7;color:#cfcfcf}
+.dindex a{font-size:11px;color:#b0adae}
+.design-ref{font-size:12px}
+.design-idea{font-size:clamp(17px,1.45vw,20px);line-height:1.65;color:#ececec}
+.design-text dl{gap:18px}
+.design-text dt{font-size:11px;margin-bottom:6px}
+.design-text dd{font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:#d6d4d5}
+.design-text ul{gap:6px}
+.design-text li{padding-left:18px}
+.design-text li::before{top:.75em}
 @media (max-width:860px){
   .design{grid-template-columns:1fr}
   .design.flip .design-media{order:0}
