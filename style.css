@@ -152,10 +152,6 @@ img{display:block;max-width:100%}
 .filters button:hover{border-color:var(--silver)}
 .filters button.active{background:var(--silver);color:var(--black);border-color:var(--silver)}
 
-/* grid */
-  transition:border-color .4s,box-shadow .4s;transform-style:preserve-3d}
-  transform:translate3d(var(--tx,0),var(--ty,0),0) scale(var(--s,1))}
-
 /* statement */
 .statement{position:relative;padding:clamp(110px,16vw,260px) var(--pad);text-align:center;overflow:hidden}
 .statement-moon{position:absolute;left:50%;top:50%;width:min(90vw,820px);transform:translate(-50%,-50%);opacity:.14;pointer-events:none;will-change:transform}
@@ -495,3 +491,42 @@ html{scroll-padding-top:70px}
 .sg-how li{padding-left:14px;position:relative}
 .sg-how li::before{content:'';position:absolute;left:0;top:.7em;width:7px;height:1px;background:var(--gold)}
 .sg-small{margin-top:10px;font-size:12px;line-height:1.5;color:#8a8788}
+
+/* ---------- readability pass: bigger small text, brighter grey, running text in a plain sans-serif ---------- */
+body{font-size:13px}
+.navlink,.cartbtn{font-size:12px}
+.brand{font-size:15px}
+.hero-meta,.sec-note,.hstrip-label,.rack-head{font-size:12px}
+.statement-small{font-size:14px}
+.rack-head span:first-child{font-size:11px}
+.hs-item .tag{font-size:11px}
+.hs-item .nm{font-size:13px}
+.filters button{font-size:11px;padding:11px 18px}
+.ri .ri-tag{font-size:10px;padding:5px 8px}
+.lb-cap{font-size:11px}
+.statement-text{font-size:clamp(15px,2.4vw,36px)}
+.footer-col h3{font-size:11px}
+.footer-col a,.footer-col button,.footer-col .soon{font-size:13px}
+.footer-col .soon i{font-size:9px}
+.footer-bottom{font-size:12px;color:#8a8788}
+.close,.drawer-head button{font-size:11px}
+.drawer-head h3{font-size:14px}
+.product-coll,.product-ref,.product-concept,.product-note,.colors .lbl{font-size:12px}
+.product-price{font-size:16px}
+.sizes button,.colors button{font-size:11px}
+.btn{font-size:13px}
+.more{font-size:10px}
+.sg-btn,.sg-title{font-size:11px}
+.sg thead th{font-size:9px}
+.toast{font-size:11px}
+.line .n{font-size:14px}
+.line .s,.total{font-size:13px}
+.linkbtn,.empty,.form label,.form-note{font-size:12px}
+.legal p{font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0;font-size:15px;line-height:1.65;color:#d6d4d5}
+.legal .legal-note{font-size:12px}
+.dindex a{font-size:12px}
+.design-ref{font-size:13px}
+.design-text dt{font-size:12px}
+.design-sketch figcaption{font-size:10px}
+.thumbs button.sk::after{font-size:8px}
+.dhead-note{font-size:13px}
