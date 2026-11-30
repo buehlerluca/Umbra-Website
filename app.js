@@ -5,7 +5,7 @@
    number (UMB-01, UMB-02, ...) and matches designs.js.
    ===================================================== */
 const PRODUCTS = [
-  { id: 'hecate', name: "JACKET", short: "JACKET", category: 'OUTERWEAR',
+  { id: 'hecate', name: "CRATER JACKET", short: "CRATER JACKET", category: 'OUTERWEAR',
     price: 0, img: 'images/hecate-brown-1.webp', colors: [
       { name: 'BROWN GREY', gallery: ['images/hecate-brown-1.webp', 'images/hecate-brown-2.webp', 'images/hecate-brown-3.webp'] },
       { name: 'WASHED GREY', gallery: ['images/hecate-grey-1.webp', 'images/hecate-grey-2.webp', 'images/hecate-grey-3.webp'] },
@@ -13,26 +13,26 @@ const PRODUCTS = [
     ], isNew: false,
     desc: "Kurze Jacke mit Stehkragen und Reissverschluss vorne. Die Schultern sind im Labyrinth-Muster gesteppt, die Ärmel haben erhabene Punkte, und die Brust hat senkrechte Falten. Weite Ärmel enden in spitzen Abschlüssen, an den Schultern sitzen Metallösen.",
     sketch: "images/sketch-hecate.jpg" },
-  { id: 'mare',   name: "BAG", short: "BAG", category: 'BAGS',
+  { id: 'mare',   name: "TÄSCHH", short: "TÄSCHH", category: 'BAGS',
     price: 0, oneSize: true, img: 'images/bag-grey-1.webp', colors: [
       { name: 'GREY', gallery: ['images/bag-grey-1.webp', 'images/bag-grey-4.webp', 'images/bag-grey-5.webp'] },
       { name: 'BEIGE', gallery: ['images/bag-beige-1.webp', 'images/bag-beige-2.webp', 'images/bag-beige-3.webp'] }
     ], isNew: true,
     desc: "Kleine Umhängetasche mit weichem, gepolstertem Körper. Die Vorderseite ist mit Knöpfen abgesteppt, oben schliesst ein Reissverschluss, und der Gurt ist verstellbar und mit Karabinern befestigt.",
     sketch: "images/sketch-mare.jpg" },
-  { id: 'selene', name: "PANTS IN FADED BLACK", short: "PANTS BLACK", category: 'PANTS',
+  { id: 'selene', name: "KOI DRIFT JEANS", short: "KOI DRIFT JEANS", category: 'PANTS',
     price: 0, img: 'images/selene-cut.webp', gallery: ['images/selene-cut.webp', 'images/selene-back.webp'], isNew: false,
     desc: "Weite Jeans mit gerundetem Fassbein. Erhabene Wellen-Nähte laufen vorne und hinten über beide Beine. Koi sind über die Beine und auf eine Gesässtasche gestickt, am hinteren Bund sitzt ein kleines Lederpatch.",
     sketch: "images/sketch-selene.jpg" },
-  { id: 'shirt', name: "T-SHIRT IN WASHED BROWN", short: "T-SHIRT BROWN", category: 'TOPS',
+  { id: 'shirt', name: "DUST TEE", short: "DUST TEE", category: 'TOPS',
     price: 0, img: 'images/shirt-cut.webp', isNew: true,
     desc: "Kastiges, oversized T-Shirt mit kurzen Ärmeln und gerippter Rundhals. Der Körper ist aus mehreren Teilen mit rohen, ausgefransten Nähten geschnitten, der Stoff hat eine gesprenkelte Säurewäsche.",
     sketch: "images/sketch-shirt.jpg" },
-  { id: 'cap', name: "CAP IN WASHED BROWN", short: "CAP BROWN", category: 'CAPS',
+  { id: 'cap', name: "OVERGROWN CAP", short: "OVERGROWN CAP", category: 'CAPS',
     price: 0, oneSize: true, img: 'images/cap-cut.webp', isNew: true,
     desc: "Kappe mit sechs Segmenten, gebogenem Schirm, Ösen an den Seiten und verstellbarem Band mit Metallschnalle hinten. Moosartige Stickerei sitzt in Flecken auf Kopfteil und Schirm.",
     sketch: "images/sketch-cap.jpg" },
-  { id: 'tycho',  name: "PANTS", short: "PANTS", category: 'PANTS',
+  { id: 'tycho',  name: "CONTOUR CARGO", short: "CONTOUR CARGO", category: 'PANTS',
     price: 0, img: 'images/tycho-cut.webp', colors: [
       { name: 'RAW INDIGO', gallery: ['images/tycho-cut.webp'] },
       { name: 'BLACK', gallery: ['images/tycho-black.webp'] },
@@ -47,19 +47,19 @@ const PRODUCTS = [
     price: 0, oneSize: true, img: 'images/cut/moonrock-grey-front.webp',
     gallery: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'], isNew: true,
     desc: "Kappe mit sechs Segmenten aus verwaschenem Baumwoll-Twill. Dichte, erhabene Moos-Stickerei sitzt Ton in Ton in Flecken auf Kopfteil, Schirm und Seiten, wie Gestein auf der Mondoberfläche. Metallösen an den Seiten, verstellbares Band mit Metallschnalle hinten." },
-  { id: 'sweatpants', name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS',
+  { id: 'sweatpants', name: "ERODED SWEATPANTS", short: "ERODED SWEATPANTS", category: 'PANTS',
     price: 0, img: 'images/cut/sweatpants-front.webp',
     gallery: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
     desc: "Sehr weite Jogginghose aus schwerem, verwaschenem Baumwoll-Fleece. Doppelter Bund mit glänzender schwarzer Nylon-Lage, Taschen mit kleinen Sternnieten, geschwungene erhabene Streifen an den Seiten, ein ausgefranster Riss am Oberschenkel und ein gestickter UMBRA-Schriftzug Ton in Ton. Kordelzug mit Stoppern am Saum." },
-  { id: 'boot', name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES',
+  { id: 'boot', name: "BASECAMP BOOT", short: "BASECAMP BOOT", category: 'SHOES',
     price: 0, img: 'images/cut/boot-45.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
     gallery: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
     desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." },
-  { id: 'sweater', name: "KNIT SWEATER IN SMOKE", short: "KNIT SWEATER", category: 'TOPS',
+  { id: 'sweater', name: "THERMAL KNIT", short: "THERMAL KNIT", category: 'TOPS',
     price: 0, img: 'images/cut/sweater-front.webp',
     gallery: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'], isNew: true,
     desc: "Kastiger Strickpullover mit Raglanärmeln und gerippten Bündchen. Ein weiches, verlaufendes Muster in Weiss, Grau und Schwarz zieht sich über Vorder- und Rückseite, wie Rauch oder eine Wärmebildaufnahme. Der Saum ist leicht ausgefranst." },
-  { id: 'bootblack', name: "BOOT IN BLACK SHELL", short: "BLACK BOOT", category: 'SHOES',
+  { id: 'bootblack', name: "OIL SLICK BOOT", short: "OIL SLICK BOOT", category: 'SHOES',
     price: 0, img: 'images/cut/boot-black.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
     gallery: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'], isNew: true,
     desc: "Hoher Stiefel mit glänzender schwarzer Schale, die im Licht leicht regenbogenfarben schimmert. Darüber ein weicher, leicht faseriger Schaft mit drei gewellten Steppnähten und einem locker umgeschlagenen Rand. Kräftige graue Profilsohle mit UMBRA-Schriftzug." }
@@ -417,11 +417,11 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------------- lookbook ----------------
    Photos where the pieces are worn or styled. Click opens the product. */
 const LOOKBOOK = [
-  { img: 'images/Black%20boot%20floating.jpg',        id: 'bootblack',  label: 'BLACK BOOT',              cls: 'lb-a' },
-  { img: 'images/Pulli%20auf%20dem%20Boden%24.jpg',   id: 'sweater',    label: 'KNIT SWEATER',            cls: 'lb-c' },
-  { img: 'images/Umbra%20Sweat%20Pants.jpg',          id: 'boot',       label: 'SWEATPANTS × BROWN BOOT', cls: 'lb-d' },
-  { img: 'images/Both%20shoe%20pairs.jpg',            id: 'bootblack',  label: 'BLACK BOOT · PAAR',       cls: 'lb-e' },
-  { img: 'images/Umbra%20Boot%20tuff%20af.webp',      id: 'boot',       label: 'BROWN BOOT',              cls: 'lb-f' }
+  { img: 'images/Black%20boot%20floating.jpg',        id: 'bootblack',  label: 'OIL SLICK BOOT',              cls: 'lb-a' },
+  { img: 'images/Pulli%20auf%20dem%20Boden%24.jpg',   id: 'sweater',    label: 'THERMAL KNIT',            cls: 'lb-c' },
+  { img: 'images/Umbra%20Sweat%20Pants.jpg',          id: 'boot',       label: 'ERODED SWEATPANTS × BASECAMP BOOT', cls: 'lb-d' },
+  { img: 'images/Both%20shoe%20pairs.jpg',            id: 'bootblack',  label: 'OIL SLICK BOOT · PAAR',       cls: 'lb-e' },
+  { img: 'images/Umbra%20Boot%20tuff%20af.webp',      id: 'boot',       label: 'BASECAMP BOOT',              cls: 'lb-f' }
 ];
 (function buildLookbook() {
   const g = $('#lbGrid'); if (!g) return;

@@ -2,7 +2,7 @@
    To change a text, edit it here. Sketch images are optional: put the file in images/ with the name given in "sketch". */
 const DESIGNS = [
   {
-    id: 'hecate', ref: 'UMB-01', name: 'JACKET', category: 'JACKEN',
+    id: 'hecate', ref: 'UMB-01', name: 'CRATER JACKET', category: 'JACKEN',
     images: ['images/hecate-brown-1.webp', 'images/hecate-brown-2.webp', 'images/hecate-brown-3.webp'],
     sketch: 'images/sketch-hecate.jpg',
     idea: "Kurze Jacke, bei der die Schultern das Design tragen: gestepptes Labyrinth-Muster und erhabene Punkte. Die Brust bleibt mit senkrechten Falten ruhig.",
@@ -12,7 +12,7 @@ const DESIGNS = [
     inspiration: "Hirnkorallen und die Krater der Mondoberfläche."
   },
   {
-    id: 'mare', ref: 'UMB-02', name: 'BAG', category: 'TASCHEN',
+    id: 'mare', ref: 'UMB-02', name: 'TÄSCHH', category: 'TASCHEN',
     images: ['images/bag-grey-1.webp', 'images/bag-beige-1.webp', 'images/bag-grey-4.webp', 'images/bag-beige-2.webp'],
     sketch: 'images/sketch-mare.jpg',
     idea: "Kleine Umhängetasche, die wie ein Kissen aussieht: rund, gepolstert und mit Knöpfen abgesteppt. Die Metallteile sorgen dafür, dass sie nicht wie Spielzeug wirkt.",
@@ -22,7 +22,7 @@ const DESIGNS = [
     inspiration: "Gepolsterte Sofas und die Form von Wolken."
   },
   {
-    id: 'selene', ref: 'UMB-03', name: 'PANTS IN FADED BLACK', category: 'HOSEN',
+    id: 'selene', ref: 'UMB-03', name: 'KOI DRIFT JEANS', category: 'HOSEN',
     images: ['images/selene-cut.webp', 'images/selene-back.webp'],
     sketch: 'images/sketch-selene.jpg',
     idea: "Weite Jeans mit rundem Fassbein. Erhabene Wellen-Nähte folgen dem Bein, und gestickte Koi scheinen an ihnen entlangzuschwimmen.",
@@ -32,7 +32,7 @@ const DESIGNS = [
     inspiration: "Japanische Koi und bewegtes Wasser."
   },
   {
-    id: 'shirt', ref: 'UMB-04', name: 'T-SHIRT IN WASHED BROWN', category: 'OBERTEILE',
+    id: 'shirt', ref: 'UMB-04', name: 'DUST TEE', category: 'OBERTEILE',
     images: ['images/shirt-cut.webp'],
     sketch: 'images/sketch-shirt.jpg',
     idea: "Ein Shirt ohne Print und ohne Logo. Es lebt von seinem Schnitt: viele Teile, die aussen mit offenen, ausgefransten Nähten verbunden sind.",
@@ -42,7 +42,7 @@ const DESIGNS = [
     inspiration: "Verwitterter Stein und abgetragene Arbeitskleidung."
   },
   {
-    id: 'cap', ref: 'UMB-05', name: 'CAP IN WASHED BROWN', category: 'KAPPEN',
+    id: 'cap', ref: 'UMB-05', name: 'OVERGROWN CAP', category: 'KAPPEN',
     images: ['images/cap-cut.webp'],
     sketch: 'images/sketch-cap.jpg',
     idea: "Eine klassische Kappe, auf der Moos wächst, als hätte sie jahrelang draussen gelegen. Statt eines Logos sitzt grüne Stickerei in Flecken.",
@@ -52,7 +52,7 @@ const DESIGNS = [
     inspiration: "Moos und Flechten auf altem Stein."
   },
   {
-    id: 'tycho', ref: 'UMB-06', name: 'PANTS', category: 'HOSEN',
+    id: 'tycho', ref: 'UMB-06', name: 'CONTOUR CARGO', category: 'HOSEN',
     images: ['images/tycho-cut.webp','images/tycho-black.webp','images/tycho-grey.webp','images/tycho-brown.webp'],
     sketch: 'images/sketch-tycho.jpg',
     idea: "Cargohose mit geschwungenen Nähten statt gerader Linien. Die grossen Taschen geben dem weiten Bein Struktur.",
@@ -72,7 +72,7 @@ const DESIGNS = [
     inspiration: "Die raue Oberfläche des Mondes."
   },
   {
-    id: 'sweatpants', ref: 'UMB-08', name: 'SWEATPANTS IN WASHED CHARCOAL', category: 'HOSEN',
+    id: 'sweatpants', ref: 'UMB-08', name: 'ERODED SWEATPANTS', category: 'HOSEN',
     images: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'],
     sketch: 'images/sketch-sweatpants.jpg',
     idea: "Bequeme Jogginghose, die trotzdem nach Design aussieht. Geschwungene Streifen, ein Riss am Oberschenkel und ein dezenter UMBRA-Schriftzug.",
@@ -82,7 +82,7 @@ const DESIGNS = [
     inspiration: "Vintage-Sportkleidung und abgetragene Workwear."
   },
   {
-    id: 'boot', ref: 'UMB-09', name: 'BOOT IN CHOCOLATE SUEDE', category: 'SCHUHE',
+    id: 'boot', ref: 'UMB-09', name: 'BASECAMP BOOT', category: 'SCHUHE',
     images: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
     sketch: 'images/sketch-boot.jpg',
     idea: "Ein Stiefel, der weich aussieht, aber robust ist. Das Veloursleder rafft sich am Schaft, unten geben Lederkappe und Profilsohle Halt.",
@@ -92,7 +92,7 @@ const DESIGNS = [
     inspiration: "Winterstiefel und Bergschuhe."
   },
   {
-    id: 'sweater', ref: 'UMB-10', name: 'KNIT SWEATER IN SMOKE', category: 'OBERTEILE',
+    id: 'sweater', ref: 'UMB-10', name: 'THERMAL KNIT', category: 'OBERTEILE',
     images: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'],
     sketch: 'images/sketch-sweater.jpg',
     idea: "Ein schlichter Strickpullover mit einem Muster wie Rauch oder ein Wärmebild. Vorne und hinten ist es verschieden, der Saum ist leicht ausgefranst.",
@@ -102,7 +102,7 @@ const DESIGNS = [
     inspiration: "Wärmebildkameras und Rauch."
   },
   {
-    id: 'bootblack', ref: 'UMB-11', name: 'BOOT IN BLACK SHELL', category: 'SCHUHE',
+    id: 'bootblack', ref: 'UMB-11', name: 'OIL SLICK BOOT', category: 'SCHUHE',
     images: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'],
     sketch: 'images/sketch-bootblack.jpg',
     idea: "Unten eine harte, glänzende Schale, oben ein weicher Schaft wie eine hochgeschobene Socke. Gedacht für unter weite Hosen.",
