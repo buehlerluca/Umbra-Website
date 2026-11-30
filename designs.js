@@ -53,7 +53,7 @@ const DESIGNS = [
   },
   {
     id: 'tycho', ref: 'UMB-06', name: 'CONTOUR CARGO', category: 'HOSEN',
-    images: ['images/tycho-cut.webp','images/tycho-black.webp','images/tycho-grey.webp','images/tycho-brown.webp'],
+    images: ['images/tycho-cut.webp', 'images/tycho-black.webp', 'images/tycho-grey.webp', 'images/tycho-brown.webp'],
     sketch: 'images/sketch-tycho.jpg',
     idea: "Cargohose mit geschwungenen Nähten statt gerader Linien. Die grossen Taschen geben dem weiten Bein Struktur.",
     material: "Steifer, roher Denim mit hellen Kontrastnähten. Schnallen und Nieten aus Metall.",
@@ -73,7 +73,7 @@ const DESIGNS = [
   },
   {
     id: 'sweatpants', ref: 'UMB-08', name: 'ERODED SWEATPANTS', category: 'HOSEN',
-    images: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'],
+    images: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp'],
     sketch: 'images/sketch-sweatpants.jpg',
     idea: "Bequeme Jogginghose, die trotzdem nach Design aussieht. Geschwungene Streifen, ein Riss am Oberschenkel und ein dezenter UMBRA-Schriftzug.",
     material: "Schweres, gewaschenes Baumwoll-Fleece mit glänzendem Nylon-Bund und Sternnieten.",
@@ -83,7 +83,7 @@ const DESIGNS = [
   },
   {
     id: 'boot', ref: 'UMB-09', name: 'BASECAMP BOOT', category: 'SCHUHE',
-    images: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
+    images: ['images/cut/boot-45.webp'],
     sketch: 'images/sketch-boot.jpg',
     idea: "Ein Stiefel, der weich aussieht, aber robust ist. Das Veloursleder rafft sich am Schaft, unten geben Lederkappe und Profilsohle Halt.",
     material: "Veloursleder und Glattleder, Baumwollkordel, silberne Haken, Gummi-Profilsohle.",
@@ -93,7 +93,7 @@ const DESIGNS = [
   },
   {
     id: 'sweater', ref: 'UMB-10', name: 'THERMAL KNIT', category: 'OBERTEILE',
-    images: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'],
+    images: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp'],
     sketch: 'images/sketch-sweater.jpg',
     idea: "Ein schlichter Strickpullover mit einem Muster wie Rauch oder ein Wärmebild. Vorne und hinten ist es verschieden, der Saum ist leicht ausgefranst.",
     material: "Strick aus einer Woll-Mischung mit weich verlaufender Färbung, gerippter Kragen und Bündchen.",
@@ -103,7 +103,7 @@ const DESIGNS = [
   },
   {
     id: 'bootblack', ref: 'UMB-11', name: 'OIL SLICK BOOT', category: 'SCHUHE',
-    images: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'],
+    images: ['images/cut/boot-black.webp'],
     sketch: 'images/sketch-bootblack.jpg',
     idea: "Unten eine harte, glänzende Schale, oben ein weicher Schaft wie eine hochgeschobene Socke. Gedacht für unter weite Hosen.",
     material: "Glänzende Gummischale, weicher Veloursstoff am Schaft, graue Profilsohle.",
