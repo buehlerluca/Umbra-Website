@@ -63,12 +63,11 @@ const DESIGNS = [
   },
   {
     id: 'moonrock', ref: 'UMB-07', name: 'MOONROCK CAP', category: 'KAPPEN',
-    images: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp',
-             'images/cut/moonrock-violet-front.webp', 'images/cut/moonrock-violet-back.webp', 'images/cut/moonrock-violet-float.webp'],
+    images: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'],
     sketch: 'images/sketch-moonrock.jpg',
     idea: "Die Weiterentwicklung unserer Moos-Kappe. Statt grüner Stickerei ist das Moos jetzt Ton in Ton, sodass die Kappe nur durch ihre Oberfläche auffällt. Aus der Nähe sieht sie aus wie ein Stück Mondgestein.",
     material: "Verwaschener Baumwoll-Twill. Das Moos ist dichte, erhabene Stickerei in derselben Farbe wie der Stoff, flach genug, dass sie wie eingewebt wirkt. Metallösen an den Seiten und ein verstellbares Band mit Metallschnalle hinten.",
-    colours: "Zwei Farbvarianten: verwaschenes Grau und verwaschenes Violettgrau. Die Wäsche lässt helle Streifen entlang der Nähte entstehen.",
+    colours: "Verwaschenes Grau. Die Wäsche lässt helle Streifen entlang der Nähte entstehen.",
     details: ["Sechs Segmente mit gebogenem Schirm", "Erhabene Moos-Stickerei Ton in Ton auf Kopfteil, Schirm und Seiten", "Metallösen an den Seiten", "Verstellbares Band hinten mit Metallschnalle", "Einheitsgrösse"],
     inspiration: "Die Oberfläche des Mondes, mit ihren Kratern und ihrem rauen Gestein, und das UMBRA-Mondlogo."
   },
@@ -84,13 +83,33 @@ const DESIGNS = [
   },
   {
     id: 'boot', ref: 'UMB-09', name: 'BOOT IN CHOCOLATE SUEDE', category: 'SCHUHE',
-    images: ['images/cut/boot-45.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
+    images: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'],
     sketch: 'images/sketch-boot.jpg',
     idea: "Ein Stiefel, der weich aussieht, aber robust ist. Das Veloursleder rafft sich am Schaft wie ein hochgeschobener Ärmel, die Kordel hält es zusammen. Unten geben die glatte Lederkappe und die dicke Profilsohle dem Schuh Halt und Gewicht.",
     material: "Weiches Veloursleder in Schokobraun, glattes Leder für Kappe, Fersenkappe und Futter. Cremefarbene Baumwollkordel mit Metallenden, silberne Haken, Gummi-Profilsohle mit genähtem hellem Rahmen.",
     colours: "Schokobraun mit dunklerem Glattleder, cremefarbener Kordel und silbernen Beschlägen.",
     details: ["Kurzer, kräftiger Schaft mit weicher Raffung", "Nach aussen umgeschlagener Rand mit sichtbarem Lederfutter", "Glatte Lederkappe vorne und Fersenkappe hinten", "Kordel durch silberne Haken, vorne mit Schleife gebunden", "Dicke Profilsohle mit hellem, genähtem Rahmen", "Grössen EU 39 bis 46"],
-    inspiration: "Winterstiefel und Bergschuhe, kombiniert mit der weichen, gerafften Form, die sich durch die ganze Kollektion zieht."
+    inspiration: "Winterstiefel und Bergschuhe, kombiniert mit der weichen, gerafften Form, die sich durch alle UMBRA-Teile zieht."
+  },
+  {
+    id: 'sweater', ref: 'UMB-10', name: 'KNIT SWEATER IN SMOKE', category: 'OBERTEILE',
+    images: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'],
+    sketch: 'images/sketch-sweater.jpg',
+    idea: "Ein schlichter Strickpullover aus der ersten Skizze, schmal, schwarz und mit eng anliegendem Kragen, der durch sein Muster zu etwas Eigenem wird. Das Muster sieht aus wie Rauch oder wie eine Wärmebildaufnahme eines Körpers. Es ist auf Vorder- und Rückseite verschieden, und der ausgefranste Saum lässt den Pullover getragen wirken.",
+    material: "Mittelfeiner Strick aus einer Woll-Mischung mit gut sichtbarer Maschenstruktur. Das Muster ist weich ineinander verlaufend gefärbt, sodass es keine harten Kanten gibt. Gerippter Rundhalskragen und gerippte Bündchen an den Ärmeln.",
+    colours: "Nur Schwarz, Grau und Off-White. Die Übergänge sind weich und leicht körnig, wie aufgesprüht.",
+    details: ["Kastiger, leicht kurzer Schnitt", "Raglanärmel mit schrägen Nähten vom Kragen zur Achsel", "Gerippter Rundhalskragen", "Gerippte, saubere Bündchen an den Ärmeln", "Leicht ausgefranster Saum mit losen Fäden", "Verlaufendes Rauch-Muster vorne und hinten verschieden"],
+    inspiration: "Wärmebildkameras und Rauch. Ursprünglich war das Muster farbig. Wir haben es auf Schwarz-Weiss reduziert, damit es zur dunklen Seite von UMBRA passt."
+  },
+  {
+    id: 'bootblack', ref: 'UMB-11', name: 'BOOT IN BLACK SHELL', category: 'SCHUHE',
+    images: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'],
+    sketch: 'images/sketch-bootblack.jpg',
+    idea: "Der Gegenpol zum braunen Stiefel. Unten eine harte, glänzende Schale, oben ein weicher Schaft wie eine hochgeschobene Socke. Der Stiefel wird unter weiten Hosen getragen, sodass vor allem die schimmernde Schale und die kräftige Sohle zu sehen sind.",
+    material: "Glänzende Gummischale mit einem leichten Ölfilm-Schimmer in Violett, Blau und Grün. Der Schaft ist aus weichem, leicht faserigem Veloursstoff mit drei gewellten Steppnähten. Kräftige graue Profilsohle aus Gummi.",
+    colours: "Schwarz und Anthrazit. Die Schale schimmert je nach Licht regenbogenfarben, die Nähte sind hellgrau.",
+    details: ["Glänzende Schale mit gewölbten Rillen über der Zehe", "Weicher Schaft mit drei gewellten Steppnähten", "Locker umgeschlagener oberer Rand", "Weicher Übergang vom Schaft in die Schale", "Kein Reissverschluss, keine Schnürung", "Graue Profilsohle mit UMBRA-Schriftzug", "Grössen EU 39 bis 46"],
+    inspiration: "Gummistiefel und dicke Schneestiefel, kombiniert mit dem schimmernden Licht, das auf einer Ölpfütze entsteht, und den Wellen-Nähten unserer anderen Teile."
   }
 ];
 

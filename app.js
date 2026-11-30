@@ -1,19 +1,11 @@
 /* =====================================================
    UMBRA – product data
    Add a new piece: put the image in /images and add one
-   object to PRODUCTS. Empty slots refill automatically.
+   object to PRODUCTS. The order here is also the article
+   number (UMB-01, UMB-02, ...) and matches designs.js.
    ===================================================== */
-const COLLECTIONS = [
-  { id: 'syzygy',  label: 'SYZYGY 2026' },
-  { id: 'perigee', label: 'PERIGEE 2027' },
-  { id: 'nadir',   label: 'NADIR 2027' },
-  { id: 'apsis',   label: 'APSIS 2028' }
-];
-
-const MIN_SLOTS = 8; // grid always shows at least this many cards (rest = empty slots)
-
 const PRODUCTS = [
-  { id: 'hecate', name: "JACKET", short: "JACKET", category: 'OUTERWEAR', collection: 'syzygy',
+  { id: 'hecate', name: "JACKET", short: "JACKET", category: 'OUTERWEAR',
     price: 0, img: 'images/hecate-brown-1.webp', colors: [
       { name: 'BROWN GREY', gallery: ['images/hecate-brown-1.webp', 'images/hecate-brown-2.webp', 'images/hecate-brown-3.webp'] },
       { name: 'WASHED GREY', gallery: ['images/hecate-grey-1.webp', 'images/hecate-grey-2.webp', 'images/hecate-grey-3.webp'] },
@@ -21,26 +13,26 @@ const PRODUCTS = [
     ], isNew: false,
     desc: "Kurze Jacke mit Stehkragen und Reissverschluss vorne. Die Schultern sind im Labyrinth-Muster gesteppt, die Ärmel haben erhabene Punkte, und die Brust hat senkrechte Falten. Weite Ärmel enden in spitzen Abschlüssen, an den Schultern sitzen Metallösen.",
     sketch: "images/sketch-hecate.jpg" },
-  { id: 'mare',   name: "BAG", short: "BAG", category: 'BAGS', collection: 'syzygy',
+  { id: 'mare',   name: "BAG", short: "BAG", category: 'BAGS',
     price: 0, oneSize: true, img: 'images/bag-grey-1.webp', colors: [
       { name: 'GREY', gallery: ['images/bag-grey-1.webp', 'images/bag-grey-4.webp', 'images/bag-grey-5.webp'] },
       { name: 'BEIGE', gallery: ['images/bag-beige-1.webp', 'images/bag-beige-2.webp', 'images/bag-beige-3.webp'] }
     ], isNew: true,
     desc: "Kleine Umhängetasche mit weichem, gepolstertem Körper. Die Vorderseite ist mit Knöpfen abgesteppt, oben schliesst ein Reissverschluss, und der Gurt ist verstellbar und mit Karabinern befestigt.",
     sketch: "images/sketch-mare.jpg" },
-  { id: 'selene', name: "PANTS IN FADED BLACK", short: "PANTS BLACK", category: 'PANTS', collection: 'syzygy',
+  { id: 'selene', name: "PANTS IN FADED BLACK", short: "PANTS BLACK", category: 'PANTS',
     price: 0, img: 'images/selene-cut.webp', gallery: ['images/selene-cut.webp', 'images/selene-back.webp'], isNew: false,
     desc: "Weite Jeans mit gerundetem Fassbein. Erhabene Wellen-Nähte laufen vorne und hinten über beide Beine. Koi sind über die Beine und auf eine Gesässtasche gestickt, am hinteren Bund sitzt ein kleines Lederpatch.",
     sketch: "images/sketch-selene.jpg" },
-  { id: 'shirt', name: "T-SHIRT IN WASHED BROWN", short: "T-SHIRT BROWN", category: 'TOPS', collection: 'syzygy',
+  { id: 'shirt', name: "T-SHIRT IN WASHED BROWN", short: "T-SHIRT BROWN", category: 'TOPS',
     price: 0, img: 'images/shirt-cut.webp', isNew: true,
     desc: "Kastiges, oversized T-Shirt mit kurzen Ärmeln und gerippter Rundhals. Der Körper ist aus mehreren Teilen mit rohen, ausgefransten Nähten geschnitten, der Stoff hat eine gesprenkelte Säurewäsche.",
     sketch: "images/sketch-shirt.jpg" },
-  { id: 'cap', name: "CAP IN WASHED BROWN", short: "CAP BROWN", category: 'CAPS', collection: 'syzygy',
+  { id: 'cap', name: "CAP IN WASHED BROWN", short: "CAP BROWN", category: 'CAPS',
     price: 0, oneSize: true, img: 'images/cap-cut.webp', isNew: true,
     desc: "Kappe mit sechs Segmenten, gebogenem Schirm, Ösen an den Seiten und verstellbarem Band mit Metallschnalle hinten. Moosartige Stickerei sitzt in Flecken auf Kopfteil und Schirm.",
     sketch: "images/sketch-cap.jpg" },
-  { id: 'tycho',  name: "PANTS", short: "PANTS", category: 'PANTS', collection: 'syzygy',
+  { id: 'tycho',  name: "PANTS", short: "PANTS", category: 'PANTS',
     price: 0, img: 'images/tycho-cut.webp', colors: [
       { name: 'RAW INDIGO', gallery: ['images/tycho-cut.webp'] },
       { name: 'BLACK', gallery: ['images/tycho-black.webp'] },
@@ -51,20 +43,26 @@ const PRODUCTS = [
     sketch: "images/sketch-tycho.jpg" },
   // new pieces: cut-out images in images/cut/; the photos with background (lifestyle shots) are shown as they are.
   // file names with spaces or "%" are URL-encoded (%20 = space, %25 = %)
-  { id: 'moonrock', name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS', collection: 'syzygy',
-    price: 0, oneSize: true, img: 'images/cut/moonrock-grey-front.webp', colors: [
-      { name: 'WASHED GREY', gallery: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'] },
-      { name: 'WASHED VIOLET GREY', gallery: ['images/cut/moonrock-violet-front.webp', 'images/cut/moonrock-violet-back.webp', 'images/cut/moonrock-violet-float.webp'] }
-    ], isNew: true,
+  { id: 'moonrock', name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS',
+    price: 0, oneSize: true, img: 'images/cut/moonrock-grey-front.webp',
+    gallery: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'], isNew: true,
     desc: "Kappe mit sechs Segmenten aus verwaschenem Baumwoll-Twill. Dichte, erhabene Moos-Stickerei sitzt Ton in Ton in Flecken auf Kopfteil, Schirm und Seiten, wie Gestein auf der Mondoberfläche. Metallösen an den Seiten, verstellbares Band mit Metallschnalle hinten." },
-  { id: 'sweatpants', name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS', collection: 'syzygy',
+  { id: 'sweatpants', name: "SWEATPANTS IN WASHED CHARCOAL", short: "SWEATPANTS", category: 'PANTS',
     price: 0, img: 'images/cut/sweatpants-front.webp',
     gallery: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
     desc: "Sehr weite Jogginghose aus schwerem, verwaschenem Baumwoll-Fleece. Doppelter Bund mit glänzender schwarzer Nylon-Lage, Taschen mit kleinen Sternnieten, geschwungene erhabene Streifen an den Seiten, ein ausgefranster Riss am Oberschenkel und ein gestickter UMBRA-Schriftzug Ton in Ton. Kordelzug mit Stoppern am Saum." },
-  { id: 'boot', name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES', collection: 'syzygy',
+  { id: 'boot', name: "BOOT IN CHOCOLATE SUEDE", short: "BOOT", category: 'SHOES',
     price: 0, img: 'images/cut/boot-45.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
-    gallery: ['images/cut/boot-45.webp', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
-    desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." }
+    gallery: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
+    desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." },
+  { id: 'sweater', name: "KNIT SWEATER IN SMOKE", short: "KNIT SWEATER", category: 'TOPS',
+    price: 0, img: 'images/cut/sweater-front.webp',
+    gallery: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'], isNew: true,
+    desc: "Kastiger Strickpullover mit Raglanärmeln und gerippten Bündchen. Ein weiches, verlaufendes Muster in Weiss, Grau und Schwarz zieht sich über Vorder- und Rückseite, wie Rauch oder eine Wärmebildaufnahme. Der Saum ist leicht ausgefranst." },
+  { id: 'bootblack', name: "BOOT IN BLACK SHELL", short: "BLACK BOOT", category: 'SHOES',
+    price: 0, img: 'images/cut/boot-black.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
+    gallery: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'], isNew: true,
+    desc: "Hoher Stiefel mit glänzender schwarzer Schale, die im Licht leicht regenbogenfarben schimmert. Darüber ein weicher, leicht faseriger Schaft mit drei gewellten Steppnähten und einem locker umgeschlagenen Rand. Kräftige graue Profilsohle mit UMBRA-Schriftzug." }
 ];
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
@@ -78,7 +76,7 @@ const CAT_LABEL = { ALL: 'ALLE', PANTS: 'HOSEN', BAGS: 'TASCHEN', OUTERWEAR: 'JA
 const pad2 = n => String(n).padStart(2, '0');
 const isTouch = matchMedia('(hover: none)').matches;
 
-let state = { coll: COLLECTIONS[0].id, cat: 'ALL', cart: [], current: null, size: null };
+let state = { cat: 'ALL', cart: [], current: null, size: null };
 
 /* ---------------- stars ---------------- */
 (() => {
@@ -103,7 +101,7 @@ if (!isTouch) {
     requestAnimationFrame(loop);
   })();
   document.addEventListener('mouseover', e => {
-    const t = e.target.closest('[data-cursor], .card:not(.slot), .hs-item:not(.slot)');
+    const t = e.target.closest('[data-cursor], .hs-item');
     const small = e.target.closest('button, a, input, textarea');
     if (t) { cursor.classList.add('big'); cursor.classList.remove('small'); cLabel.textContent = t.dataset.cursor || 'ANSEHEN'; }
     else { cursor.classList.remove('big'); cursor.classList.toggle('small', !!small); }
@@ -130,16 +128,12 @@ addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.cl
 /* ---------------- horizontal strip ---------------- */
 const track = $('#hstripTrack');
 function buildStrip() {
-  const items = PRODUCTS.slice();
-  const slots = Math.max(0, 7 - items.length);
-  track.innerHTML = items.map((p, i) => `
+  track.innerHTML = PRODUCTS.map((p, i) => `
     <a class="hs-item" href="#shop" data-id="${p.id}">
       <span class="tag">${pad2(i + 1)}</span>
       <img src="${p.img}" alt="${p.short}" loading="lazy">
       <span class="nm">${p.short}</span>
-    </a>`).join('') +
-    Array.from({ length: slots }, (_, i) => `
-    <div class="hs-item slot"><span class="tag">${pad2(items.length + i + 1)}</span><img src="${MOON}" alt=""><span class="nm">BALD VERFÜGBAR</span></div>`).join('');
+    </a>`).join('');
   $$('.hs-item[data-id]', track).forEach(a => a.addEventListener('click', e => { e.preventDefault(); openProduct(a.dataset.id); }));
 }
 buildStrip();
@@ -155,131 +149,70 @@ function stripScroll() {
   hNum.textContent = pad2(n);
 }
 
-/* ---------------- collections + filters + grid ---------------- */
-function buildCollections() {
-  $('#collSwitch').innerHTML = COLLECTIONS.map(c =>
-    `<button class="${c.id === state.coll ? 'active' : ''}" aria-pressed="${c.id === state.coll}" data-id="${c.id}">${c.label}</button>`).join('');
-  $$('#collSwitch button').forEach(b => b.onclick = () => { state.coll = b.dataset.id; state.cat = 'ALL'; buildCollections(); buildFilters(); buildGrid(); updateRack(); $('#shop').scrollIntoView({ behavior: 'smooth' }); });
-}
+/* ---------------- filters (highlight pieces on the rack) ---------------- */
 function buildFilters() {
-  const cats = ['ALL', ...new Set(PRODUCTS.filter(p => p.collection === state.coll).map(p => p.category))];
+  const cats = ['ALL', ...new Set(PRODUCTS.map(p => p.category))];
   $('#filters').innerHTML = cats.map(c => `<button class="${c === state.cat ? 'active' : ''}" aria-pressed="${c === state.cat}" data-c="${c}">${CAT_LABEL[c] || c}</button>`).join('');
-  $$('#filters button').forEach(b => b.onclick = () => { state.cat = b.dataset.c; buildFilters(); buildGrid(); updateRack(); });
+  $$('#filters button').forEach(b => b.onclick = () => { state.cat = b.dataset.c; buildFilters(); updateRack(); });
 }
-function buildGrid() {
-  const list = PRODUCTS.filter(p => p.collection === state.coll && (state.cat === 'ALL' || p.category === state.cat));
-  const slots = Math.max(0, MIN_SLOTS - list.length);
-  const grid = $('#grid');
-  grid.innerHTML = list.map((p, i) => `
-    <a class="card" href="#" data-id="${p.id}" style="transition-delay:${(i % 4) * 90}ms">
-      <div class="card-frame">
-        <span class="card-no">${pad2(i + 1)}</span>${p.isNew ? '<span class="card-new">NEU</span>' : ''}
-        <img src="${p.img}" alt="${p.short}" loading="lazy">
-      </div>
-      <div class="card-meta"><span class="card-name">${p.name}</span><span class="card-price">${money(p.price)}</span></div>
-    </a>`).join('') +
-    Array.from({ length: slots }, (_, i) => `
-    <div class="card slot" style="transition-delay:${((list.length + i) % 4) * 90}ms">
-      <div class="card-frame"><span class="card-no">${pad2(list.length + i + 1)}</span><img src="${MOON}" alt=""></div>
-      <div class="card-meta"><span class="card-name">BALD VERFÜGBAR</span><span class="card-price">—</span></div>
-    </div>`).join('');
-
-  $$('.card', grid).forEach(card => {
-    io.observe(card);
-    if (card.classList.contains('slot')) return;
-    card.addEventListener('click', e => { e.preventDefault(); openProduct(card.dataset.id); });
-    const img = $('img', card), frame = $('.card-frame', card);
-    card.addEventListener('mousemove', e => {
-      const r = frame.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      img.style.setProperty('--tx', (x * 26) + 'px');
-      img.style.setProperty('--ty', (y * 26 - 8) + 'px');
-      frame.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      img.style.setProperty('--tx', '0px'); img.style.setProperty('--ty', '0px');
-      frame.style.transform = '';
-    });
-  });
-}
-
 /* ---------------- wardrobe rack ----------------
-   Positions are in pixels of images/rack.jpg (1200 x 896).
-   rod   = height of the rod the piece hangs on (hanger hook sits on it)
-   shelf = height of the shelf surface the piece stands on
-   neck  = where the garment starts in its image (0..1 of image height)
-   pad   = empty space under the piece in its image (0..1 of image height) */
+   The rack is one photo (images/garderobe.jpg, 1200 x 896). Every piece on it
+   gets an invisible button (box = x, y, width, height in photo pixels).
+   On hover, the clean product image comes out of the photo:
+   - mode 'pop':    grows out of the piece (centre cx / cy, width w)
+   - mode 'unfold': trousers unfold downwards from the rod (y = top, at the rod)
+   pair: the boot image is shown twice, the second one mirrored. */
 const RACK_W = 1200, RACK_H = 896;
 const RACK = [
-  { id: 'moonrock', color: 'WASHED GREY',        img: 'images/cut/moonrock-grey-front.webp',   ratio: 759 / 857, x: 455, w: 138, shelf: 117, pad: .016 },
-  { id: 'moonrock', color: 'WASHED VIOLET GREY', img: 'images/cut/moonrock-violet-front.webp', ratio: 690 / 893, x: 745, w: 138, shelf: 117, pad: .017 },
-  { id: 'cap',    img: 'images/cap-cut.webp', ratio: 1024 / 820, x: 600, w: 158, shelf: 117, pad: .22 },
-  // top rod: tops hang close together, like on a real rail
-  { id: 'hecate', color: 'BROWN GREY',  img: 'images/hecate-brown-1.webp', ratio: 1024 / 819,  x: 476, w: 218, rod: 194, neck: .11, hanger: 'top' },
-  { id: 'hecate', color: 'WASHED GREY', img: 'images/hecate-grey-1.webp',  ratio: 1024 / 819,  x: 726, w: 218, rod: 194, neck: .11, hanger: 'top' },
-  { id: 'shirt',  img: 'images/shirt-cut.webp',                             ratio: 1298 / 1212, x: 562, w: 206, rod: 194, neck: .05, hanger: 'top' },
-  { id: 'hecate', color: 'RED',         img: 'images/hecate-cut.webp',     ratio: 1024 / 819,  x: 642, w: 218, rod: 194, neck: .11, hanger: 'top' },
-  // lower rod: trousers
-  { id: 'tycho',  color: 'RAW INDIGO',      img: 'images/tycho-cut.webp',   ratio: 1152 / 921,  x: 470, w: 146, rod: 527, neck: .03, hanger: 'clip' },
-  { id: 'tycho',  color: 'DARK BROWN GREY', img: 'images/tycho-brown.webp', ratio: 1152 / 921,  x: 730, w: 146, rod: 527, neck: .03, hanger: 'clip' },
-  { id: 'selene', img: 'images/selene-cut.webp',                            ratio: 1403 / 1121, x: 557, w: 146, rod: 527, neck: .02, hanger: 'clip' },
-  { id: 'sweatpants', img: 'images/cut/sweatpants-front.webp', ratio: 1111 / 596, x: 643, w: 100, rod: 527, neck: .012, hanger: 'clip' },
-  // bottom shelf: bags
-  { id: 'mare',   color: 'GREY',  img: 'images/bag-grey-1.webp',  ratio: 672 / 1580,  x: 470, w: 205, shelf: 810, pad: .085 },
-  { id: 'mare',   color: 'BEIGE', img: 'images/bag-beige-1.webp', ratio: 768 / 1376,  x: 738, w: 190, shelf: 810, pad: .075 },
-  // the boot pair: the same cut-out twice, the second one mirrored
-  { id: 'boot', img: 'images/cut/boot-45.webp', ratio: 971 / 757, x: 578, w: 74, shelf: 812, pad: .012, flip: true },
-  { id: 'boot', img: 'images/cut/boot-45.webp', ratio: 971 / 757, x: 626, w: 74, shelf: 812, pad: .012 }
+  // top shelf: caps
+  { id: 'cap',      box: [372, 42, 122, 86],   img: 'images/cap-cut.webp',                 cx: 433, cy: 82,  w: 190 },
+  { id: 'moonrock', box: [700, 42, 128, 86],   img: 'images/cut/moonrock-grey-front.webp', cx: 764, cy: 84,  w: 165 },
+  // upper rod
+  { id: 'hecate', color: 'BROWN GREY', box: [340, 186, 150, 302], img: 'images/hecate-brown-1.webp', cx: 415, cy: 332, w: 285 },
+  { id: 'sweater',  box: [492, 186, 220, 322], img: 'images/cut/sweater-front.webp',       cx: 603, cy: 350, w: 285 },
+  { id: 'shirt',    box: [714, 186, 176, 312], img: 'images/shirt-cut.webp',               cx: 792, cy: 342, w: 262 },
+  // bag on the side peg
+  { id: 'mare', color: 'GREY', box: [935, 112, 118, 378], img: 'images/bag-grey-1.webp',   cx: 985, cy: 400, w: 300 },
+  // lower rod: trousers unfold
+  { id: 'selene',     box: [405, 508, 112, 90],  img: 'images/selene-cut.webp',            cx: 461, y: 506, w: 190, mode: 'unfold' },
+  { id: 'tycho', color: 'RAW INDIGO', box: [586, 508, 114, 196], img: 'images/tycho-cut.webp', cx: 643, y: 506, w: 215, mode: 'unfold' },
+  { id: 'sweatpants', box: [706, 508, 112, 196], img: 'images/cut/sweatpants-front.webp',  cx: 762, y: 506, w: 132, mode: 'unfold' },
+  // shoe shelves
+  { id: 'bootblack',  box: [396, 600, 210, 120], img: 'images/cut/boot-black.webp',        cx: 501, cy: 655, w: 250, pair: true },
+  { id: 'boot',       box: [394, 706, 152, 108], img: 'images/cut/boot-45.webp',           cx: 470, cy: 756, w: 165 },
+  { id: 'boot',       box: [680, 702, 140, 112], img: 'images/cut/boot-45.webp',           cx: 750, cy: 756, w: 165, flip: true }
 ];
-const HOOK = '<path class="hook" d="M50 27 V13 C50 9 55 8.5 55 4.8 C55 .6 45 .4 45 4.8"/>';
-const HANGER = {
-  top:  { hw: .62, attach: 24, svg: '<svg class="top-hanger" viewBox="0 0 100 40" aria-hidden="true">' + HOOK + '<path class="bar" d="M50 25 L9 36.5 Q5 38.5 9 39.5 H91 Q95 38.5 91 36.5 Z"/></svg>' },
-  clip: { hw: .66, attach: 30, svg: '<svg class="clip-hanger" viewBox="0 0 100 40" aria-hidden="true">' + HOOK + '<rect class="bar" x="7" y="27" width="86" height="4.5" rx="2"/><rect class="bar" x="11" y="29" width="9" height="10" rx="1.5"/><rect class="bar" x="80" y="29" width="9" height="10" rx="1.5"/></svg>' }
-};
-const HOOK_Y = 5 / 40; // where the rod sits inside the hanger drawing
 
 function buildRack() {
   const box = $('#rackItems'); if (!box) return;
   box.innerHTML = RACK.map((r, i) => {
     const p = PRODUCTS.find(x => x.id === r.id); if (!p) return '';
-    const left = (r.x - r.w / 2) / RACK_W * 100, width = r.w / RACK_W * 100;
-    let top, inner;
-    if (r.hanger) {
-      const h = HANGER[r.hanger], svgH = h.hw * .4;             // hanger height, in item widths
-      top = (r.rod - svgH * HOOK_Y * r.w) / RACK_H * 100;
-      const mt = (svgH * h.attach / 40 - r.neck * r.ratio - svgH) * 100;
-      inner = h.svg.replace('<svg ', `<svg style="width:${h.hw * 100}%" `) + `<img src="${r.img}" alt="" loading="lazy" style="margin-top:${mt.toFixed(2)}%">`;
-    } else {
-      top = (r.shelf - (1 - r.pad) * r.w * r.ratio) / RACK_H * 100;
-      inner = `<img src="${r.img}" alt="" loading="lazy"${r.flip ? ' style="transform:scaleX(-1)"' : ''}>`;
-    }
+    const [bx, by, bw, bh] = r.box, pc = v => (v * 100).toFixed(2) + '%';
+    const unfold = r.mode === 'unfold';
+    // the pop-out image, positioned relative to the button
+    const popStyle = `left:${pc((r.cx - r.w / 2 - bx) / bw)};width:${pc(r.w / bw)};top:${pc(((unfold ? r.y : r.cy) - by) / bh)}`;
+    const img = flip => `<img src="${r.img}" alt="" loading="lazy"${flip ? ' style="transform:scaleX(-1)"' : ''}>`;
+    const inner = r.pair ? img(false) + img(true) : img(r.flip);
     const label = p.short + (r.color ? ' · ' + r.color : '');
-    return `<button class="ri ${r.hanger ? 'hanging' : 'on-shelf'}" data-i="${i}" data-cursor="${p.short}" aria-label="${label} ansehen"
-      style="left:${left.toFixed(2)}%;top:${top.toFixed(2)}%;width:${width.toFixed(2)}%;transition-delay:${180 + i * 90}ms,${180 + i * 90}ms,0ms">
-      <span class="ri-sway" style="animation-delay:${(-i * 1.3).toFixed(1)}s"><span class="ri-tilt">${inner}</span></span>
+    return `<button class="ri ${unfold ? 'unfold' : 'pop'}${r.pair ? ' pair' : ''}" data-i="${i}" data-cursor="${p.short}" aria-label="${label} ansehen"
+      style="left:${pc(bx / RACK_W)};top:${pc(by / RACK_H)};width:${pc(bw / RACK_W)};height:${pc(bh / RACK_H)}">
+      <span class="ri-pop" style="${popStyle}"><span class="ri-in">${inner}</span></span>
+      <span class="ri-dot" aria-hidden="true"></span>
       <span class="ri-tag">${label}</span></button>`;
   }).join('');
-
   $$('.ri', box).forEach(b => {
-    const r = RACK[+b.dataset.i], tilt = $('.ri-tilt', b);
+    const r = RACK[+b.dataset.i];
     b.addEventListener('click', () => openProduct(r.id, r.color));
-    if (isTouch) return;
-    b.addEventListener('mousemove', e => {
-      const rc = b.getBoundingClientRect();
-      const x = (e.clientX - rc.left) / rc.width - .5, y = (e.clientY - rc.top) / rc.height - .5;
-      tilt.style.setProperty('--ry', (x * 34).toFixed(1) + 'deg');
-      tilt.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
-    });
-    b.addEventListener('mouseleave', () => { tilt.style.setProperty('--ry', '0deg'); tilt.style.setProperty('--rx', '0deg'); });
   });
   updateRack();
 }
+/* category filter: the matching pieces on the rack get a pulsing dot */
 function updateRack() {
+  const rack = $('#rack'); if (!rack) return;
+  rack.classList.toggle('filtering', state.cat !== 'ALL');
   $$('#rackItems .ri').forEach(b => {
     const p = PRODUCTS.find(x => x.id === RACK[+b.dataset.i].id);
-    const on = p.collection === state.coll && (state.cat === 'ALL' || p.category === state.cat);
-    b.classList.toggle('dim', !on);
-    b.tabIndex = on ? 0 : -1;
+    b.classList.toggle('hit', state.cat !== 'ALL' && p.category === state.cat);
   });
 }
 
@@ -331,7 +264,6 @@ function showGallery(gal0) {
 function openProduct(id, color) {
   const p = PRODUCTS.find(x => x.id === id); if (!p) return;
   state.current = p; state.size = null;
-  const col = COLLECTIONS.find(c => c.id === p.collection);
   const ci = p.colors ? Math.max(0, p.colors.findIndex(c => c.name === color)) : 0;   // open in the colour that was clicked (rack)
   state.color = p.colors ? p.colors[ci].name : null;
   $('#pImg').alt = p.short;
@@ -343,9 +275,9 @@ function openProduct(id, color) {
     $$('#pColors button').forEach(x => x.classList.toggle('active', x === b));
     showGallery(p.colors.find(c => c.name === b.dataset.c).gallery);
   });
-  $('#pColl').textContent = col ? col.label : '';
+  $('#pColl').textContent = CAT_LABEL[p.category] || p.category;
   $('#pName').textContent = p.name;
-  $('#pRef').textContent = 'ART.-NR. UMB-' + pad2(PRODUCTS.indexOf(p) + 1) + ' · ' + (col ? col.label : '');
+  $('#pRef').textContent = 'ART.-NR. UMB-' + pad2(PRODUCTS.indexOf(p) + 1);
   $('#pPrice').textContent = money(p.price);
   $('#pDesc').textContent = p.desc;
   $('#pMore').href = 'design.html#' + p.id;
@@ -482,6 +414,35 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !reduceMotion) requestAnimationFrame(loop); }, { threshold: 0 }).observe(cv);
 })();
 
+/* ---------------- lookbook ----------------
+   Photos where the pieces are worn or styled. Click opens the product. */
+const LOOKBOOK = [
+  { img: 'images/Black%20shoes%20x%20Pants.jpg',      id: 'selene',     label: 'KOI JEANS × BLACK BOOT',  cls: 'lb-a' },
+  { img: 'images/Black%20boot%20floating.jpg',        id: 'bootblack',  label: 'BLACK BOOT',              cls: 'lb-b' },
+  { img: 'images/Pulli%20auf%20dem%20Boden%24.jpg',   id: 'sweater',    label: 'KNIT SWEATER',            cls: 'lb-c' },
+  { img: 'images/Umbra%20Sweat%20Pants.jpg',          id: 'boot',       label: 'SWEATPANTS × BROWN BOOT', cls: 'lb-d' },
+  { img: 'images/Both%20shoe%20pairs.jpg',            id: 'bootblack',  label: 'BLACK BOOT · PAAR',       cls: 'lb-e' },
+  { img: 'images/Umbra%20Boot%20tuff%20af.webp',      id: 'boot',       label: 'BROWN BOOT',              cls: 'lb-f' }
+];
+(function buildLookbook() {
+  const g = $('#lbGrid'); if (!g) return;
+  g.innerHTML = LOOKBOOK.map((l, i) => `
+    <a class="lb ${l.cls} reveal" href="#" data-id="${l.id}" data-cursor="ANSEHEN">
+      <span class="lb-frame"><img src="${l.img}" alt="${l.label}" loading="lazy"></span>
+      <span class="lb-cap"><b>${pad2(i + 1)}</b>${l.label}</span>
+    </a>`).join('');
+  $$('.lb', g).forEach(a => { io.observe(a); a.addEventListener('click', e => { e.preventDefault(); openProduct(a.dataset.id); }); });
+})();
+const lbImgs = $$('.lb img');
+function lookbookScroll() {   // slow parallax inside each frame
+  const vh = innerHeight;
+  lbImgs.forEach(im => {
+    const r = im.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    im.style.setProperty('--py', (((r.top + r.height / 2) / vh - .5) * -8).toFixed(2) + '%');
+  });
+}
+
 /* ---------------- main scroll loop ---------------- */
 const stMoon = $('#stMoon'), footerBig = $('#footerBig');
 let ticking = false;
@@ -495,6 +456,7 @@ function onScroll() {
   progressBar.style.transform = 'scaleX(' + Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - vh)) + ')';
   spaceMoon.style.transform = `translate(-50%, calc(-50% - ${y * .04}px)) rotate(${y * .012}deg)`;
   stripScroll();
+  lookbookScroll();
   const r = stMoon.getBoundingClientRect();
   if (r.top < vh && r.bottom > 0) stMoon.style.transform = `translate(-50%,-50%) rotate(${(r.top - vh) * .05}deg) scale(${1 + (vh - r.top) / vh * .08})`;
   ticking = false;
@@ -504,7 +466,7 @@ addEventListener('mousemove', () => { if (scrollY < innerHeight) requestAnimatio
 addEventListener('resize', onScroll);
 
 /* ---------------- init ---------------- */
-buildCollections(); buildFilters(); buildGrid(); buildRack(); updateCount(); onScroll();
+buildFilters(); buildRack(); updateCount(); onScroll();
 if ($('#rackWrap')) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); o.disconnect(); } }), { threshold: .2 }).observe($('#rackWrap'));
 
 /* intro curtain */

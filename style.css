@@ -146,12 +146,6 @@ img{display:block;max-width:100%}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:34px;flex-wrap:wrap}
 .sec-title{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,90px);color:var(--silver);line-height:1.05}
 .sec-note{color:var(--gold);font-size:10px}
-.coll-switch{display:flex;flex-wrap:wrap;gap:10px clamp(18px,4vw,60px);border-top:1px solid var(--graphite);padding-top:22px}
-.coll-switch button{font-family:var(--display);font-size:clamp(11px,1.6vw,22px);color:var(--graphite);position:relative;padding-bottom:6px;transition:color .3s}
-.coll-switch button::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.coll-switch button:hover{color:var(--silver)}
-.coll-switch button.active{color:var(--gold)}
-.coll-switch button.active::after{transform:scaleX(1)}
 #shop{padding-top:60px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .filters button{font-family:var(--display);font-size:9px;border:1px solid var(--graphite);padding:10px 16px;transition:all .3s}
@@ -159,30 +153,8 @@ img{display:block;max-width:100%}
 .filters button.active{background:var(--silver);color:var(--black);border-color:var(--silver)}
 
 /* grid */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px)}
-@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}}
-.card{position:relative;display:block;perspective:900px;opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.card.in{opacity:1;transform:none}
-.card-frame{position:relative;aspect-ratio:4/5;border:1px solid var(--graphite);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.05),rgba(0,0,0,.25) 70%);
   transition:border-color .4s,box-shadow .4s;transform-style:preserve-3d}
-.card-frame img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:transform .5s var(--ease),filter .5s;will-change:transform;
   transform:translate3d(var(--tx,0),var(--ty,0),0) scale(var(--s,1))}
-.card:hover{z-index:5}
-.card:hover .card-frame{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 30px 80px rgba(196,141,65,.12)}
-.card:hover .card-frame img{--s:1.22;filter:drop-shadow(0 30px 40px rgba(0,0,0,.9))}
-.card-meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:11px}
-.card-name{font-family:var(--display);font-size:10px;color:var(--silver);line-height:1.5}
-.card-price{color:var(--gold);white-space:nowrap}
-.card-no{position:absolute;left:10px;top:10px;font-family:var(--display);font-size:8px;color:var(--graphite);z-index:3;transition:color .3s}
-.card:hover .card-no{color:var(--gold)}
-.card-new{position:absolute;right:10px;top:10px;font-family:var(--display);font-size:8px;color:var(--black);background:var(--gold);padding:4px 7px;z-index:3}
-.card.slot{cursor:default}
-.card.slot .card-frame{border-style:dashed;display:grid;place-items:center;background:none}
-.card.slot .card-frame img{position:static;width:34%;height:auto;opacity:.18;filter:grayscale(1);animation:float 9s ease-in-out infinite}
-.card.slot .card-name{color:var(--graphite)}
-.card.slot:hover .card-frame{box-shadow:none;border-color:var(--graphite)}
-.card.slot:hover .card-frame img{--s:1;filter:grayscale(1);opacity:.35}
 
 /* statement */
 .statement{position:relative;padding:clamp(110px,16vw,260px) var(--pad);text-align:center;overflow:hidden}
@@ -279,8 +251,6 @@ img{display:block;max-width:100%}
 .intro-in img{width:min(26vw,120px)}
 .intro-in span{font-family:var(--display);font-size:11px;letter-spacing:.5em;color:var(--silver);padding-left:.5em}
 @keyframes introIn{from{opacity:0;transform:scale(.92);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.card-name{letter-spacing:.05em;line-height:1.6}
-.card-frame::after{content:'';position:absolute;left:18%;right:18%;bottom:5%;height:6%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);filter:blur(6px);z-index:-1;pointer-events:none}
 .header.scrolled{box-shadow:0 10px 40px rgba(0,0,0,.45)}
 html{scroll-padding-top:70px}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
@@ -295,16 +265,10 @@ html{scroll-padding-top:70px}
 .footer-col .soon i{font-style:normal;font-family:var(--display);font-size:7px;border:1px solid #3a3839;padding:2px 5px;color:#8a8788}
 .footer-bottom{color:#8a8788}
 .footer-big{-webkit-text-stroke-color:#5a5758}
-.coll-switch button{color:#7c797a}
-.coll-switch button:hover{color:var(--silver)}
-.coll-switch button.active{color:var(--gold)}
 .filters button{font-size:10px}
 .sec-note{font-size:11px}
-.card-name{font-size:11px}
-.card-price{font-size:11px;letter-spacing:.06em}
 .hs-item .nm{font-size:12px}
 .hero-meta{font-size:11px}
-.card.slot .card-name,.card.slot .card-price{color:#6f6c6d}
 .product-ref{font-size:10px;color:#8a8788;letter-spacing:.14em;margin-top:-6px}
 .product-concept{margin-top:18px;font-size:10px;color:#8a8788;letter-spacing:.12em;border-top:1px solid #1f1d1e;padding-top:14px}
 .form-note{font-size:10px;color:#8a8788;letter-spacing:.1em}
@@ -415,51 +379,84 @@ html{scroll-padding-top:70px}
 .rack-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:10px;color:#8a8788;border-top:1px solid var(--graphite);padding-top:12px;margin-bottom:4px}
 .rack-head span:first-child{font-family:var(--display);font-size:9px;color:var(--gold)}
 /* the wooden frame fills ~64% of the photo width, so the photo is scaled up until the frame is about as wide as the page */
-.rack{--cw:min(100%,1240px);position:relative;aspect-ratio:1200/896;width:calc(var(--cw) / .642);margin:3% 0 -3% calc((100% - var(--cw) / .642) / 2)}
+/* --cw = width of the wooden frame: as wide as the page, but never taller than the screen */
+.rack{--cw:min(100%,1100px,80vh);position:relative;aspect-ratio:1200/896;width:calc(var(--cw) / .642);margin:1% 0 -2% calc((100% - var(--cw) / .642) / 2)}
 .rack-glow{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 34% 46% at 50% 40%,rgba(196,141,65,.17),rgba(84,59,38,.07) 60%,transparent 78%)}
-.rack-img{position:absolute;inset:0;width:100%;height:100%;display:block;mix-blend-mode:lighten;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 96%,transparent 100%);
+  background:radial-gradient(ellipse 34% 46% at 50% 45%,rgba(196,141,65,.14),rgba(84,59,38,.06) 60%,transparent 78%)}
+.rack-img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transition:filter .5s var(--ease);
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to right,transparent 0,#000 15%,#000 85%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 5%,#000 96%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);
   mask-composite:intersect}
+/* while one piece is hovered, the rest of the rack steps back */
+.rack:has(.ri:hover,.ri:focus-visible) .rack-img{filter:brightness(.38) saturate(.6)}
 .rack-items{position:absolute;inset:0}
 
-/* one piece: .ri (position + entrance) > .ri-sway (idle swing) > .ri-tilt (hover turn) */
-.ri{position:absolute;display:block;padding:0;border:0;background:none;color:inherit;text-align:left;
-  opacity:0;transform:translateY(-26px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .5s}
-.ri.on-shelf{transform:translateY(16px)}
-.rack-wrap.in .ri{opacity:1;transform:none}
-.ri-sway,.ri-tilt{display:block;transform-origin:50% 4%}
-.on-shelf .ri-sway,.on-shelf .ri-tilt{transform-origin:50% 100%}
-.ri.hanging .ri-sway{animation:riSway 6s ease-in-out infinite}
-@keyframes riSway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
-.ri-tilt{perspective:700px;transition:transform .55s var(--ease);
-  transform:perspective(700px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg)) scale(var(--s,1))}
-.ri svg{display:block;margin:0 auto;overflow:visible;position:relative}
-.ri svg .hook{fill:none;stroke:#9a8a74;stroke-width:2.4;stroke-linecap:round}
-.ri svg .bar{fill:#2a211a;stroke:#9a8a74;stroke-width:1.6}
-.ri img{display:block;width:100%;height:auto;position:relative;
-  filter:drop-shadow(0 14px 16px rgba(0,0,0,.75)) brightness(.96);transition:filter .5s}
-.ri.hanging img{z-index:0}
-.ri.hanging svg.top-hanger{z-index:-1}
-.ri.hanging svg.clip-hanger{z-index:1}
-.ri:hover,.ri:focus-visible{z-index:10}
-.ri:hover .ri-tilt,.ri:focus-visible .ri-tilt{--s:1.13}
-.ri:hover .ri-sway{animation-play-state:paused}
-.ri:hover img,.ri:focus-visible img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.9)) drop-shadow(0 0 18px rgba(196,141,65,.35)) brightness(1.08)}
-.ri:focus-visible{outline:none}
-.ri .ri-tag{position:absolute;left:50%;bottom:-4px;transform:translate(-50%,100%);white-space:nowrap;font-family:var(--display);font-size:8px;
+/* one piece: .ri (invisible hotspot) > .ri-pop (product image that comes out) */
+.ri{position:absolute;display:block;padding:0;border:0;background:none;color:inherit;z-index:1}
+.ri:hover,.ri:focus-visible{z-index:20}
+.ri:focus-visible{outline:1px dashed rgba(196,141,65,.7);outline-offset:2px}
+.ri-pop{position:absolute;display:block;pointer-events:none;opacity:0}
+.ri-in{display:flex;align-items:flex-start}
+.ri-pop img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(0,0,0,.9)) drop-shadow(0 0 22px rgba(196,141,65,.28))}
+.ri.pair .ri-pop img{width:50%}
+
+/* tops, caps, bag, boots: grow out of the photo */
+.ri.pop .ri-pop{translate:0 -50%;transform:scale(.72);transition:opacity .35s var(--ease),transform .6s cubic-bezier(.2,1.3,.4,1)}
+.ri.pop:hover .ri-pop,.ri.pop:focus-visible .ri-pop{opacity:1;transform:scale(1) translateY(-3%)}
+.ri.pop .ri-in{animation:none}
+.ri.pop:hover .ri-in,.ri.pop:focus-visible .ri-in{animation:riFloat 3.2s ease-in-out .6s infinite}
+@keyframes riFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5%) rotate(.6deg)}}
+
+/* trousers: unfold downwards from the rod, like a folded pair of jeans being shaken out */
+.ri.unfold .ri-pop{perspective:900px}
+.ri.unfold .ri-in{transform-origin:50% 0;transform:rotateX(-92deg) scaleY(.4);clip-path:inset(0 0 62% 0);
+  transition:transform .8s cubic-bezier(.2,1.25,.35,1),clip-path .7s var(--ease)}
+.ri.unfold .ri-pop{transition:opacity .25s}
+.ri.unfold:hover .ri-pop,.ri.unfold:focus-visible .ri-pop{opacity:1}
+.ri.unfold:hover .ri-in,.ri.unfold:focus-visible .ri-in{transform:none;clip-path:inset(0 0 0 0)}
+
+/* label under the piece */
+.ri .ri-tag{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);white-space:nowrap;font-family:var(--display);font-size:8px;
   color:var(--black);background:var(--gold);padding:4px 7px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:2}
-.ri.on-shelf .ri-tag{bottom:auto;top:-6px;transform:translate(-50%,-100%)}
+.ri.unfold .ri-tag{bottom:auto;top:-8px;transform:translate(-50%,-100%)}
+.ri:hover .ri-tag,.ri:focus-visible .ri-tag{opacity:1}
 @media (hover:none){.ri .ri-tag{display:none}}
-.ri:focus-visible .ri-tag{opacity:1}
-.ri.dim{filter:grayscale(1) brightness(.5);opacity:.55}
-.rack-wrap.in .ri.dim{opacity:.55}
+
+/* filter active: matching pieces get a pulsing gold dot */
+.ri-dot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+.ri.hit .ri-dot{opacity:1;transform:scale(1);animation:riPing 1.8s ease-out infinite}
+.ri.hit:hover .ri-dot{opacity:0}
+@keyframes riPing{0%{box-shadow:0 0 0 0 rgba(196,141,65,.7)}100%{box-shadow:0 0 0 18px rgba(196,141,65,0)}}
+.rack.filtering .rack-img{filter:brightness(.7) saturate(.8)}
 @media (max-width:700px){.rack-wrap{margin-bottom:44px}.rack-head span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.ri-pop,.ri-in{transition:opacity .2s!important;animation:none!important}}
+
+/* ---------- lookbook ---------- */
+.lb-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2.4vw,34px);align-items:start}
+.lb{position:relative;display:block;opacity:0;transform:translateY(60px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.lb.in{opacity:1;transform:none}
+.lb-frame{position:relative;display:block;overflow:hidden;border:1px solid var(--graphite);transition:border-color .4s}
+.lb-frame img{display:block;width:100%;height:116%;margin-top:-8%;object-fit:cover;transform:translateY(var(--py,0)) scale(1.01);transition:scale 1.2s var(--ease),filter .8s;filter:grayscale(.25) brightness(.9)}
+.lb:hover .lb-frame{border-color:var(--gold)}
+.lb:hover .lb-frame img{scale:1.06;filter:none}
+.lb-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-family:var(--display);font-size:9px;color:var(--silver);transition:color .3s}
+.lb-cap b{font-weight:400;color:var(--gold)}
+.lb:hover .lb-cap{color:var(--gold)}
+.lb-a{grid-column:1 / span 5}       .lb-a .lb-frame{aspect-ratio:4/5}
+.lb-b{grid-column:8 / span 5;margin-top:12vw} .lb-b .lb-frame{aspect-ratio:4/5}
+.lb-c{grid-column:2 / span 4;margin-top:4vw} .lb-c .lb-frame{aspect-ratio:3/4}
+.lb-d{grid-column:6 / span 7;margin-top:6vw}  .lb-d .lb-frame{aspect-ratio:1348/768}
+.lb-e{grid-column:1 / span 5;margin-top:4vw}  .lb-e .lb-frame{aspect-ratio:3/4}
+.lb-f{grid-column:7 / span 5;margin-top:10vw} .lb-f .lb-frame{aspect-ratio:4/5}
+@media (max-width:760px){
+  .lb-grid{grid-template-columns:repeat(2,1fr)}
+  .lb-a,.lb-b,.lb-c,.lb-d,.lb-e,.lb-f{grid-column:auto;margin-top:0}
+  .lb-d{grid-column:1 / -1}
+}
 
 /* accessibility pass: text contrast at least 4.5:1 on black (WCAG 2.1 AA), screen-reader-only headings */
-.card-no,.linkbtn,.empty,.footer-col .soon,.card.slot .card-name,.card.slot .card-price{color:#8a8788}
+.linkbtn,.empty,.footer-col .soon{color:#8a8788}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .legal a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 

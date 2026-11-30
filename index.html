@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UMBRA — Kleidung von der dunklen Seite</title>
-<meta name="description" content="UMBRA ist ein Konzept-Modelabel. Entdecke die Kollektion SYZYGY 2026: Denim, Jacken und Accessoires von der dunklen Seite.">
+<meta name="description" content="UMBRA ist ein Konzept-Modelabel. Elf Teile von der dunklen Seite: Denim, Strick, Jacken, Kappen, Stiefel und Accessoires.">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="UMBRA — Kleidung von der dunklen Seite">
-<meta property="og:description" content="Konzept-Modelabel. SYZYGY 2026.">
+<meta property="og:description" content="Konzept-Modelabel. Kleidung von der dunklen Seite.">
 <meta property="og:image" content="images/umbra-moon.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="images/umbra-moon.png">
@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#shop">Zu den Produkten springen</a>
-<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:999;background:#C48D41;color:#000;padding:12px;text-align:center;font:12px monospace">DIESE SEITE BRAUCHT JAVASCRIPT, UM DIE KOLLEKTION ZU ZEIGEN.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 0 0;z-index:999;background:#C48D41;color:#000;padding:12px;text-align:center;font:12px monospace">DIESE SEITE BRAUCHT JAVASCRIPT, UM DIE TEILE ZU ZEIGEN.</p></noscript>
 
 <!-- SPACE BACKGROUND (whole site) -->
 <div class="space" aria-hidden="true">
@@ -41,7 +41,7 @@
   </a>
   <nav class="nav" aria-label="Hauptmenü">
     <a href="#shop" class="navlink" data-text="NEUHEITEN">NEUHEITEN</a>
-    <a href="#collections" class="navlink" data-text="KOLLEKTIONEN">KOLLEKTIONEN</a>
+    <a href="#lookbook" class="navlink" data-text="LOOKBOOK">LOOKBOOK</a>
     <a href="design.html" class="navlink" data-text="DESIGNS">DESIGNS</a>
     <a href="#archive" class="navlink" data-text="ARCHIV">ARCHIV</a>
     <button class="navlink" id="openContact" data-text="KONTAKT">KONTAKT</button>
@@ -52,7 +52,7 @@
 
 <div class="mobilemenu" id="mobileMenu">
   <a href="#shop">NEUHEITEN</a>
-  <a href="#collections">KOLLEKTIONEN</a>
+  <a href="#lookbook">LOOKBOOK</a>
   <a href="design.html">DESIGNS</a>
   <a href="#archive">ARCHIV</a>
   <button id="openContactM">KONTAKT</button>
@@ -72,7 +72,7 @@
       <span>U</span><span>M</span><span>B</span><span>R</span><span>A</span>
     </h1>
     <div class="hero-meta">
-      <p>KOLLEKTION 01<br>"SYZYGY" 2026</p>
+      <p>ELF TEILE<br>AUSGABE 2026</p>
       <p class="hero-scroll">SCROLLEN <i></i></p>
       <p>KLEIDUNG VON<br>DER DUNKLEN SEITE</p>
     </div>
@@ -81,9 +81,9 @@
   <!-- MARQUEE TEXT -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>UMBRA</span><i></i><span>SYZYGY 2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
-      <span>UMBRA</span><i></i><span>SYZYGY 2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
-      <span>UMBRA</span><i></i><span>SYZYGY 2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
+      <span>UMBRA</span><i></i><span>2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
+      <span>UMBRA</span><i></i><span>2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
+      <span>UMBRA</span><i></i><span>2026</span><i></i><span>SCHATTENARBEIT</span><i></i><span>NEU</span><i></i>
     </div>
   </div>
 
@@ -95,28 +95,27 @@
     </div>
   </section>
 
-  <!-- COLLECTIONS -->
-  <section class="section" id="collections">
-    <div class="sec-head">
-      <h2 class="sec-title reveal">KOLLEKTIONEN</h2>
-      <p class="sec-note reveal">KOLLEKTION WÄHLEN</p>
-    </div>
-    <div class="coll-switch reveal" id="collSwitch" role="group" aria-label="Kollektion wählen"></div>
-  </section>
-
   <!-- SHOP GRID -->
   <section class="section" id="shop">
     <h2 class="sr-only">SHOP</h2>
     <div class="filters reveal" id="filters" role="group" aria-label="Kategorie filtern"></div>
     <div class="rack-wrap" id="rackWrap">
-      <div class="rack-head"><span>DIE GARDEROBE</span><span>TEIL ANKLICKEN ZUM ANSEHEN</span></div>
+      <div class="rack-head"><span>DIE GARDEROBE</span><span>ÜBER EIN TEIL FAHREN · ANKLICKEN ZUM ANSEHEN</span></div>
       <div class="rack" id="rack">
         <div class="rack-glow" aria-hidden="true"></div>
-        <img src="images/rack.jpg" alt="" class="rack-img" width="1200" height="896" loading="lazy">
+        <img src="images/garderobe.jpg" alt="Holzgarderobe mit allen UMBRA-Teilen: Kappen oben, Jacke, Pullover und T-Shirt an der oberen Stange, Tasche seitlich, drei Hosen an der unteren Stange, zwei Paar Stiefel unten" class="rack-img" width="1200" height="896" loading="lazy">
         <div class="rack-items" id="rackItems"></div>
       </div>
     </div>
-    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section class="section lookbook" id="lookbook">
+    <div class="sec-head">
+      <h2 class="sec-title reveal">LOOKBOOK</h2>
+      <p class="sec-note reveal">GETRAGEN, GESTAPELT, AUF DEM BODEN</p>
+    </div>
+    <div class="lb-grid" id="lbGrid"></div>
   </section>
 
   <!-- ARCHIVE / BIG STATEMENT -->
@@ -140,7 +139,7 @@
     <div class="footer-col">
       <h3>MENÜ</h3>
       <a href="#shop">NEUHEITEN</a>
-      <a href="#collections">KOLLEKTIONEN</a>
+      <a href="#lookbook">LOOKBOOK</a>
       <a href="design.html">DESIGNS</a>
       <a href="#archive">ARCHIV</a>
       <button id="openContactF">KONTAKT</button>
