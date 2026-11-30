@@ -11,26 +11,26 @@ const PRODUCTS = [
       { name: 'WASHED GREY', gallery: ['images/hecate-grey-1.webp', 'images/hecate-grey-2.webp', 'images/hecate-grey-3.webp'] },
       { name: 'RED', gallery: ['images/hecate-cut.webp', 'images/hecate-back.webp', 'images/hecate-side.webp'] }
     ], isNew: false,
-    desc: "Kurze Jacke mit Stehkragen und Reissverschluss vorne. Die Schultern sind im Labyrinth-Muster gesteppt, die Ärmel haben erhabene Punkte, und die Brust hat senkrechte Falten. Weite Ärmel enden in spitzen Abschlüssen, an den Schultern sitzen Metallösen.",
+    desc: "Kurze Jacke mit Stehkragen. Gesteppte Labyrinth-Schultern, erhabene Punkte an den Ärmeln und weite Ärmel.",
     sketch: "images/sketch-hecate.jpg" },
   { id: 'mare',   name: "TÄSCHH", short: "TÄSCHH", category: 'BAGS',
     price: 0, oneSize: true, img: 'images/bag-grey-1.webp', colors: [
       { name: 'GREY', gallery: ['images/bag-grey-1.webp', 'images/bag-grey-4.webp', 'images/bag-grey-5.webp'] },
       { name: 'BEIGE', gallery: ['images/bag-beige-1.webp', 'images/bag-beige-2.webp', 'images/bag-beige-3.webp'] }
     ], isNew: true,
-    desc: "Kleine Umhängetasche mit weichem, gepolstertem Körper. Die Vorderseite ist mit Knöpfen abgesteppt, oben schliesst ein Reissverschluss, und der Gurt ist verstellbar und mit Karabinern befestigt.",
+    desc: "Kleine, gepolsterte Umhängetasche mit Knöpfen, Reissverschluss und abnehmbarem Gurt.",
     sketch: "images/sketch-mare.jpg" },
   { id: 'selene', name: "KOI DRIFT JEANS", short: "KOI DRIFT JEANS", category: 'PANTS',
     price: 0, img: 'images/selene-cut.webp', gallery: ['images/selene-cut.webp', 'images/selene-back.webp'], isNew: false,
-    desc: "Weite Jeans mit gerundetem Fassbein. Erhabene Wellen-Nähte laufen vorne und hinten über beide Beine. Koi sind über die Beine und auf eine Gesässtasche gestickt, am hinteren Bund sitzt ein kleines Lederpatch.",
+    desc: "Weite Jeans mit rundem Fassbein, Wellen-Nähten und gestickten Koi.",
     sketch: "images/sketch-selene.jpg" },
   { id: 'shirt', name: "DUST TEE", short: "DUST TEE", category: 'TOPS',
     price: 0, img: 'images/shirt-cut.webp', isNew: true,
-    desc: "Kastiges, oversized T-Shirt mit kurzen Ärmeln und gerippter Rundhals. Der Körper ist aus mehreren Teilen mit rohen, ausgefransten Nähten geschnitten, der Stoff hat eine gesprenkelte Säurewäsche.",
+    desc: "Oversized T-Shirt mit offenen, ausgefransten Nähten und gesprenkelter Säurewäsche.",
     sketch: "images/sketch-shirt.jpg" },
   { id: 'cap', name: "OVERGROWN CAP", short: "OVERGROWN CAP", category: 'CAPS',
     price: 0, oneSize: true, img: 'images/cap-cut.webp', isNew: true,
-    desc: "Kappe mit sechs Segmenten, gebogenem Schirm, Ösen an den Seiten und verstellbarem Band mit Metallschnalle hinten. Moosartige Stickerei sitzt in Flecken auf Kopfteil und Schirm.",
+    desc: "Verwaschene Kappe mit grüner Moos-Stickerei, Metallösen und verstellbarem Band.",
     sketch: "images/sketch-cap.jpg" },
   { id: 'tycho',  name: "CONTOUR CARGO", short: "CONTOUR CARGO", category: 'PANTS',
     price: 0, img: 'images/tycho-cut.webp', colors: [
@@ -39,30 +39,30 @@ const PRODUCTS = [
       { name: 'GREY', gallery: ['images/tycho-grey.webp'] },
       { name: 'DARK BROWN GREY', gallery: ['images/tycho-brown.webp'] }
     ], isNew: true,
-    desc: "Weite Hose mit hohem Bund und V-förmiger Passe. Geschwungene Teilungsnähte mit Kontrastnähten laufen über die Beine, grosse Cargo-Taschen schliessen mit Schnallenriemen.",
+    desc: "Weite Cargohose mit hohem Bund, geschwungenen Kontrastnähten und Schnallentaschen.",
     sketch: "images/sketch-tycho.jpg" },
   // new pieces: cut-out images in images/cut/; the photos with background (lifestyle shots) are shown as they are.
   // file names with spaces or "%" are URL-encoded (%20 = space, %25 = %)
   { id: 'moonrock', name: "MOONROCK CAP", short: "MOONROCK CAP", category: 'CAPS',
     price: 0, oneSize: true, img: 'images/cut/moonrock-grey-front.webp',
     gallery: ['images/cut/moonrock-grey-front.webp', 'images/cut/moonrock-grey-back.webp', 'images/cut/moonrock-grey-float.webp'], isNew: true,
-    desc: "Kappe mit sechs Segmenten aus verwaschenem Baumwoll-Twill. Dichte, erhabene Moos-Stickerei sitzt Ton in Ton in Flecken auf Kopfteil, Schirm und Seiten, wie Gestein auf der Mondoberfläche. Metallösen an den Seiten, verstellbares Band mit Metallschnalle hinten." },
+    desc: "Verwaschene Kappe mit Moos-Stickerei Ton in Ton, wie ein Stück Mondgestein." },
   { id: 'sweatpants', name: "ERODED SWEATPANTS", short: "ERODED SWEATPANTS", category: 'PANTS',
     price: 0, img: 'images/cut/sweatpants-front.webp',
     gallery: ['images/cut/sweatpants-front.webp', 'images/cut/sweatpants-back.webp', 'images/House%20plus%20Schuhe.jpg'], isNew: true,
-    desc: "Sehr weite Jogginghose aus schwerem, verwaschenem Baumwoll-Fleece. Doppelter Bund mit glänzender schwarzer Nylon-Lage, Taschen mit kleinen Sternnieten, geschwungene erhabene Streifen an den Seiten, ein ausgefranster Riss am Oberschenkel und ein gestickter UMBRA-Schriftzug Ton in Ton. Kordelzug mit Stoppern am Saum." },
+    desc: "Sehr weite Jogginghose mit doppeltem Bund, Sternnieten, Riss am Oberschenkel und Kordelzug." },
   { id: 'boot', name: "BASECAMP BOOT", short: "BASECAMP BOOT", category: 'SHOES',
     price: 0, img: 'images/cut/boot-45.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
     gallery: ['images/cut/boot-45.webp', 'images/Brown%20Boot%20pair.jpg', 'images/Umbra%20Boot%20tuff%20af.webp', 'images/Umbra%20Sweat%20Pants.jpg'], isNew: true,
-    desc: "Kurzer, kräftiger Stiefel aus schokobraunem Veloursleder, das sich weich am Schaft rafft. Der obere Rand ist nach aussen umgeschlagen und zeigt das glatte Lederfutter. Glatte Lederkappe vorne und hinten, cremefarbene Kordel durch silberne Haken und eine dicke Profilsohle mit hellem Rahmen." },
+    desc: "Kurzer Stiefel aus schokobraunem Velours mit Lederkappe, Kordel und dicker Profilsohle." },
   { id: 'sweater', name: "THERMAL KNIT", short: "THERMAL KNIT", category: 'TOPS',
     price: 0, img: 'images/cut/sweater-front.webp',
     gallery: ['images/cut/sweater-front.webp', 'images/cut/sweater-back.webp', 'images/Pulli%20auf%20dem%20Boden%24.jpg'], isNew: true,
-    desc: "Kastiger Strickpullover mit Raglanärmeln und gerippten Bündchen. Ein weiches, verlaufendes Muster in Weiss, Grau und Schwarz zieht sich über Vorder- und Rückseite, wie Rauch oder eine Wärmebildaufnahme. Der Saum ist leicht ausgefranst." },
+    desc: "Kastiger Strickpullover mit Rauch-Muster in Schwarz, Grau und Weiss und leicht ausgefranstem Saum." },
   { id: 'bootblack', name: "OIL SLICK BOOT", short: "OIL SLICK BOOT", category: 'SHOES',
     price: 0, img: 'images/cut/boot-black.webp', sizes: ['39', '40', '41', '42', '43', '44', '45', '46'],
     gallery: ['images/cut/boot-black.webp', 'images/Both%20shoe%20pairs.jpg', 'images/Black%20shoes%20x%20Pants.jpg'], isNew: true,
-    desc: "Hoher Stiefel mit glänzender schwarzer Schale, die im Licht leicht regenbogenfarben schimmert. Darüber ein weicher, leicht faseriger Schaft mit drei gewellten Steppnähten und einem locker umgeschlagenen Rand. Kräftige graue Profilsohle mit UMBRA-Schriftzug." }
+    desc: "Hoher Stiefel mit glänzender, schimmernder Schale, weichem Schaft und grauer Profilsohle." }
 ];
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
