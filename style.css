@@ -445,7 +445,7 @@ html{scroll-padding-top:70px}
 .lb:hover .lb-cap{color:var(--gold)}
 .lb-a{grid-column:1 / span 5}       .lb-a .lb-frame{aspect-ratio:4/5}
 .lb-b{grid-column:8 / span 5;margin-top:12vw} .lb-b .lb-frame{aspect-ratio:4/5}
-.lb-c{grid-column:2 / span 4;margin-top:4vw} .lb-c .lb-frame{aspect-ratio:3/4}
+.lb-c{grid-column:1 / span 5} .lb-c .lb-frame{aspect-ratio:3/4}
 .lb-d{grid-column:6 / span 7;margin-top:6vw}  .lb-d .lb-frame{aspect-ratio:1348/768}
 .lb-e{grid-column:1 / span 5;margin-top:4vw}  .lb-e .lb-frame{aspect-ratio:3/4}
 .lb-f{grid-column:7 / span 5;margin-top:10vw} .lb-f .lb-frame{aspect-ratio:4/5}

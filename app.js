@@ -417,8 +417,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------------- lookbook ----------------
    Photos where the pieces are worn or styled. Click opens the product. */
 const LOOKBOOK = [
-  { img: 'images/Black%20shoes%20x%20Pants.jpg',      id: 'selene',     label: 'KOI JEANS × BLACK BOOT',  cls: 'lb-a' },
-  { img: 'images/Black%20boot%20floating.jpg',        id: 'bootblack',  label: 'BLACK BOOT',              cls: 'lb-b' },
   { img: 'images/Pulli%20auf%20dem%20Boden%24.jpg',   id: 'sweater',    label: 'KNIT SWEATER',            cls: 'lb-c' },
   { img: 'images/Umbra%20Sweat%20Pants.jpg',          id: 'boot',       label: 'SWEATPANTS × BROWN BOOT', cls: 'lb-d' },
   { img: 'images/Both%20shoe%20pairs.jpg',            id: 'bootblack',  label: 'BLACK BOOT · PAAR',       cls: 'lb-e' },
