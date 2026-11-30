@@ -66,6 +66,34 @@ const PRODUCTS = [
 ];
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
+
+/* ---------------- size guide (EU) ----------------
+   Body measurements in cm, based on common European size tables
+   (letter size = EU men's size 44-52; jeans: W30 = 76 cm waist = EU 46). */
+const SIZE_GUIDE = {
+  tops: {
+    title: 'OBERTEILE & JACKEN',
+    head: ['GRÖSSE', 'EU', 'BRUST (CM)', 'TAILLE (CM)'],
+    rows: [['XS', '44', '86–89', '74–77'], ['S', '46', '90–93', '78–81'], ['M', '48', '94–97', '82–85'], ['L', '50', '98–101', '86–89'], ['XL', '52', '102–105', '90–93']],
+    how: ['Brust: waagrecht an der breitesten Stelle unter den Armen messen.', 'Taille: an der schmalsten Stelle, etwa auf Höhe des Bauchnabels messen.'],
+    fit: { shirt: 'Der Dust Tee ist bewusst oversized geschnitten. Für eine normale Passform eine Grösse kleiner wählen.', sweater: 'Der Thermal Knit ist kastig und etwas kurz geschnitten. Er fällt normal aus.', hecate: 'Die Crater Jacket ist kurz geschnitten mit weiten Ärmeln. Sie fällt normal aus.' }
+  },
+  pants: {
+    title: 'HOSEN',
+    head: ['GRÖSSE', 'EU', 'JEANS (W)', 'BUND (CM)', 'HÜFTE (CM)'],
+    rows: [['XS', '44', '28', '71–73', '90–93'], ['S', '46', '30', '76–78', '94–97'], ['M', '48', '32', '81–83', '98–101'], ['L', '50', '34', '86–88', '102–105'], ['XL', '52', '36', '91–93', '106–109']],
+    how: ['Bund: dort messen, wo die Hose sitzt, meist knapp unter dem Bauchnabel.', 'Hüfte: an der breitesten Stelle über dem Gesäss messen.', 'Alle Hosen haben eine Innenbeinlänge von etwa 81 cm (L32).'],
+    fit: { selene: 'Die Koi Drift Jeans hat ein weites Fassbein und fällt normal aus.', tycho: 'Die Contour Cargo hat einen hohen Bund und ein weites Bein. Sie fällt normal aus.', sweatpants: 'Die Eroded Sweatpants hat einen elastischen Bund mit Kordel. Zwischen zwei Grössen die kleinere wählen.' }
+  },
+  shoes: {
+    title: 'SCHUHE',
+    head: ['EU', 'UK', 'US', 'FUSSLÄNGE (CM)'],
+    rows: [['39', '6', '7', '24,5'], ['40', '6,5', '7,5', '25'], ['41', '7,5', '8,5', '25,5'], ['42', '8,5', '9,5', '26'], ['43', '9,5', '10,5', '27'], ['44', '10,5', '11,5', '28'], ['45', '11,5', '12,5', '29'], ['46', '12,5', '13,5', '30']],
+    how: ['Fusslänge: barfuss an eine Wand stellen und von der Ferse bis zur längsten Zehe messen.', 'Am besten abends messen, dann sind die Füsse am grössten.'],
+    fit: { boot: 'Der Basecamp Boot fällt normal aus. Mit dicken Socken eine halbe bis ganze Grösse grösser wählen.', bootblack: 'Der Oil Slick Boot fällt etwas weit aus. Zwischen zwei Grössen die kleinere wählen.' }
+  }
+};
+const guideType = p => p.category === 'PANTS' ? 'pants' : p.category === 'SHOES' ? 'shoes' : (p.category === 'TOPS' || p.category === 'OUTERWEAR') ? 'tops' : null;
 const MOON = 'images/umbra-moon.png';
 
 /* ---------------- helpers ---------------- */
@@ -284,11 +312,41 @@ function openProduct(id, color) {
   $('#pNote').textContent = '';
   state.size = p.oneSize ? 'EINHEITSGRÖSSE' : null;
   $('#pSizes').innerHTML = p.oneSize ? '<button class="active" data-s="ONE SIZE" disabled>EINHEITSGRÖSSE</button>' : (p.sizes || SIZES).map(s => `<button data-s="${s}">${s}</button>`).join('');
-  $$('#pSizes button').forEach(b => b.onclick = () => { state.size = b.dataset.s; $$('#pSizes button').forEach(x => x.classList.toggle('active', x === b)); $('#pNote').textContent = ''; });
+  $$('#pSizes button').forEach(b => b.onclick = () => { state.size = b.dataset.s; $$('#pSizes button').forEach(x => x.classList.toggle('active', x === b)); $('#pNote').textContent = ''; markGuideRow(); });
+  renderSizeGuide(p);
   $('#addBtn span').textContent = 'IN DEN WARENKORB';
   $('#addBtn').classList.remove('done');
   openPanel($('#product'));
 }
+/* size guide inside the product window: a button opens the table for this kind of piece,
+   the chosen size is highlighted in the table */
+function renderSizeGuide(p) {
+  const btn = $('#sgBtn'), box = $('#sizeGuide');
+  const t = guideType(p);
+  btn.setAttribute('aria-expanded', 'false'); box.hidden = true;
+  if (!t) {   // caps and bag: one size
+    btn.hidden = true;
+    box.innerHTML = '';
+    if (p.category === 'CAPS') { btn.hidden = false; box.innerHTML = '<p class="sg-title">KAPPEN</p><p class="sg-text">Einheitsgrösse. Das Band hinten ist verstellbar und passt für einen Kopfumfang von etwa 55 bis 60 cm.</p>'; }
+    return;
+  }
+  const g = SIZE_GUIDE[t];
+  btn.hidden = false;
+  box.innerHTML = `<p class="sg-title">${g.title} · KÖRPERMASSE</p>
+    <div class="sg-scroll"><table><thead><tr>${g.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+    <tbody>${g.rows.map(r => `<tr data-s="${r[0]}">${r.map((c, i) => i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${g.fit[p.id] ? `<p class="sg-fit">${g.fit[p.id]}</p>` : ''}
+    <ul class="sg-how">${g.how.map(h => `<li>${h}</li>`).join('')}</ul>
+    <p class="sg-small">Richtwerte nach gängigen europäischen Grössentabellen. Zwischen zwei Grössen: für eine lockere Passform die grössere wählen.</p>`;
+  markGuideRow();
+}
+function markGuideRow() { $$('#sizeGuide tbody tr').forEach(tr => tr.classList.toggle('on', tr.dataset.s === state.size)); }
+$('#sgBtn').onclick = () => {
+  const box = $('#sizeGuide'), open = box.hidden;
+  box.hidden = !open; $('#sgBtn').setAttribute('aria-expanded', open);
+  if (open) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
 /* product image: zoom is switched off (no hover zoom, no mouse-wheel zoom, no dragging) */
 const pWrap = $('#pImgWrap'), pImg = $('#pImg');
 function resetZoom() { pImg.style.transform = ''; }

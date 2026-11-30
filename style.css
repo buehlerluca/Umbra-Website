@@ -472,3 +472,26 @@ html{scroll-padding-top:70px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .legal a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 
+
+/* size guide in the product window */
+.sg-btn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-family:var(--display);font-size:9px;letter-spacing:.1em;color:var(--gold);padding:4px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.sg-btn:hover,.sg-btn[aria-expanded="true"]{border-color:var(--gold)}
+.sg-btn[hidden]{display:none}
+.sg{border:1px solid var(--graphite);background:rgba(0,0,0,.45);padding:16px 16px 14px;animation:sgIn .45s var(--ease)}
+@keyframes sgIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.sg-title{font-family:var(--display);font-size:9px;letter-spacing:.1em;color:var(--gold);margin-bottom:12px}
+.sg-scroll{overflow-x:auto}
+.sg table{width:100%;border-collapse:collapse;font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;letter-spacing:0;text-transform:none;color:#d6d4d5}
+.sg th,.sg td{padding:8px 10px;text-align:left;border-bottom:1px solid #1f1d1e;white-space:nowrap}
+.sg thead th{font-family:var(--display);font-size:8px;font-weight:400;letter-spacing:.08em;color:#8a8788;border-bottom-color:var(--graphite)}
+.sg tbody th{font-weight:600;color:var(--silver)}
+.sg tbody tr{transition:background .3s}
+.sg tbody tr.on{background:rgba(196,141,65,.16)}
+.sg tbody tr.on th,.sg tbody tr.on td{color:var(--gold)}
+.sg-fit,.sg-text,.sg-how,.sg-small{font-family:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:none;letter-spacing:0}
+.sg-fit{margin-top:12px;font-size:14px;line-height:1.5;color:var(--silver);border-left:2px solid var(--gold);padding-left:10px}
+.sg-text{font-size:14px;line-height:1.55;color:#d6d4d5}
+.sg-how{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.5;color:#b0adae}
+.sg-how li{padding-left:14px;position:relative}
+.sg-how li::before{content:'';position:absolute;left:0;top:.7em;width:7px;height:1px;background:var(--gold)}
+.sg-small{margin-top:10px;font-size:12px;line-height:1.5;color:#8a8788}
